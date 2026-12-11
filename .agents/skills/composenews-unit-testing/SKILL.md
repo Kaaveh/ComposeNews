@@ -94,7 +94,8 @@ DAO behaviour is written once in `data/market-local/src/commonTest/.../MarketDao
 ./gradlew :feature:marketlist:presentation:test   # one module
 ./gradlew test                                     # all JVM unit tests
 ./gradlew :konsist:test                            # architecture rules
-./gradlew iosSimulatorArm64Test                    # commonTest + iosTest on the iOS simulator (needs a runtime)
+./gradlew iosSimulatorArm64Test                    # commonTest + iosTest on the iOS simulator (needs a runtime;
+                                                   # -PiosSimulatorDevice=<udid> picks the simulator)
 ```
 
 Afterwards, stop the Gradle daemons as the `gradle-ram-cleanup` rule says.

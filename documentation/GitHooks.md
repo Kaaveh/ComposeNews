@@ -9,6 +9,7 @@ This project has some Git hooks included inside the [git-hooks](/git-hooks) fold
      ```bash
      ./gradlew clean
      ```
+   - Or install them directly: `./gradlew installGitHooks`.
 
 2. **Commit-Msg Hook**:
    - Ensures commit messages include an issue number (e.g., `#123` or `[ #123 ]`).

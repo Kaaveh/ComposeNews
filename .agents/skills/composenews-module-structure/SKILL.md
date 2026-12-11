@@ -31,6 +31,22 @@ Notes that look wrong but are deliberate:
 - `feature:*:presentation` exposes `core:base` with `api(...)`, so the UI modules and `shared` see `LoadableData` and `UnidirectionalViewModel`.
 - `feature:*:ui` exposes its presentation module and `library:designsystem` with `api(...)`.
 
+## Build facts
+
+- SDK levels come from the catalog: min SDK 24 (Android 7.0; Material3 1.5 needs it), target SDK 36 (Android 16), compile SDK 37; Wear's min SDK is 30.
+- Build with `./gradlew assemble` (or `assembleRelease`; the release build is signed with the debug key so anyone can run it).
+- Kotlin 2.4 with Java 17 as the toolchain; `settings.gradle.kts` fails the build on an older JDK.
+- Each app module has its own `Application` and Koin module list: `app` (phone, tablet, desktop; `live` and `fixture` flavors), `app-watch:app` (with `:navigation` and `:ui`), `app-tv:app` (with `:ui`).
+- `core:sync`: common `SyncScheduler`; WorkManager on Android, a foreground sync on iOS. `core:extensions`: Kotlin extension functions. `core:testing`: Kotest, fakes and fixtures shared by tests (see **composenews-unit-testing**).
+
+## iOS app (`iosApp/`)
+
+- SwiftUI, iOS 26+, `iosApp/iosApp.xcodeproj`. A build phase runs `./gradlew :shared:embedAndSignAppleFrameworkForXcode`, so Xcode builds the `Shared` framework itself.
+- Machine settings go in the gitignored `iosApp/Configuration/Local.xcconfig`: `DEVELOPMENT_TEAM` to run on a device, `JAVA_HOME` when the JDK is set only in a shell profile, which Xcode doesn't read.
+- Screens: Markets/Favorites `TabView`, list/detail `NavigationSplitView`, `MarketListView`, `FavoriteListView`, `MarketDetailView` (Swift Charts), and `ScreenModel`, the `@Observable` owner of a screen's ViewModel.
+- UI strings live in `Localizable.xcstrings`. Xcode's editor syncs it on build, `xcodebuild` doesn't: after a command-line build, run `xcrun xcstringstool sync` with the build's `.stringsdata` files.
+- Swift Testing tests are in `iosApp/iosAppTests`, a hosted unit-test bundle that links no second copy of `Shared`.
+
 ## Where code goes
 
 - Shared behaviour (a filter, a sort, a new field, an error case) goes into `domain`, `data` or `feature:*:presentation` `commonMain` first, so Android and iOS show the same data. The UI layers only render it.

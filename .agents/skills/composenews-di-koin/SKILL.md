@@ -65,6 +65,8 @@ Screens get their ViewModel in the `…Route` composable with `koinViewModel()` 
 val (state, event) = use(viewModel = koinViewModel<MarketListViewModel>())
 ```
 
+The phone app and its feature modules depend on `koin-compose-viewmodel`; `app-watch` and `app-tv` still declare `koin-androidx-compose` as well, but import `koinViewModel` from the same `org.koin.compose.viewmodel` package.
+
 `ListWithDetailScreen` creates one `MarketDetailViewModel` and passes it to both the detail pane and the Market Data pane, so they share state; keep that when touching the panes.
 
 ## Tests

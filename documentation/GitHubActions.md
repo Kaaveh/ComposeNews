@@ -1,6 +1,13 @@
 # GitHub Actions
 
-This project has [GitHub Actions](https://github.com/features/actions) workflows to validate our code for us automatically. The project currently uses two workflows.
+This project has [GitHub Actions](https://github.com/features/actions) workflows to validate our code for us automatically. The project currently uses these workflows:
+
+| Workflow | Trigger | Steps |
+|---|---|---|
+| `build.yml` | Push to `master` or `kmp`, pull requests, `v*` tags | `./gradlew test` → `./gradlew lintKotlin detektAll` → assemble the APKs; `ios` job on macOS: `iosSimulatorArm64Test` → `xcodebuild test` |
+| `claude.yml` | `@claude` mention in an issue, PR comment or review | Claude Code action |
+| `claude-code-review.yml` | PR opened, updated, reopened or ready for review | Automated code review |
+| `danger_checks.yml` | PRs targeting `kmp` or `android_version` | Danger Kotlin PR checks |
 
 ## Build
 
