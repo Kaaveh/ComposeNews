@@ -1,0 +1,1 @@
+../../../../.claude/rules/chrome-devtools.md
