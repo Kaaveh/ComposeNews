@@ -186,6 +186,9 @@ tasks {
         include("**/*.kts")
         exclude("**/resources/**")
         exclude("**/build/**")
+        // Copied agent skills (.agents/skills, linked from .claude/skills) ship third-party sample code.
+        exclude("**/.agents/**")
+        exclude("**/.claude/**")
         config.setFrom(files("$rootDir/config/detekt/detekt.yml"))
         buildUponDefaultConfig = true
     }
