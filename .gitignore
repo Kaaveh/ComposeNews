@@ -28,3 +28,4 @@ iosApp/Configuration/Local.xcconfig
 /.agents/memory/local/
 /.claude/settings.local.json
 /.claude/worktrees/
+__pycache__/

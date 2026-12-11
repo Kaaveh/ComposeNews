@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "local_gate": null,
+  "codex": {
+    "enabled": false
+  },
+  "sync": {
+    "keep": [
+      "scripts/test_*",
+      "agents/*",
+      "evals/*",
+      "config.example.json"
+    ]
+  }
+}

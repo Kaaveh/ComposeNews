@@ -1,0 +1,11 @@
+{
+  "name": "ponytail",
+  "displayName": "Ponytail",
+  "description": "Lazy senior dev mode: minimal complete changes, tests on risky logic, plus code review, repo audit, and shortcut debt skills.",
+  "repository": "https://github.com/dietrichgebert/ponytail",
+  "suggestedPrompts": [
+    "/ponytail-review",
+    "/ponytail-audit",
+    "/ponytail-debt"
+  ]
+}
