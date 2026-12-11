@@ -1,0 +1,1 @@
+../../.claude/rules/gradle-ram-cleanup.md
