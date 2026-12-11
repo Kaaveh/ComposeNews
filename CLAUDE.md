@@ -30,7 +30,7 @@ ComposeNews is a production-ready Android crypto application demonstrating moder
 | `core:ui` | Android Compose helpers: `use()`, `LoadableComponent`, `MarketModelSaver`, preview data |
 | `core:extensions` | Kotlin extension functions |
 | `core:testing` | Shared test fixtures and Kotest (KMP) |
-| `library:designsystem` | Compose design system / theming |
+| `library:designsystem` | Material 3 Expressive design system: `ComposeNewsTheme`, tokens, Roboto Flex, icons, shared components (`MarketRow`, `PriceChart`, `ConnectedButtonGroup`, `StatePane`) |
 | `library:navigation` | Navigation utilities |
 | `konsist` | Architecture consistency (Konsist) tests |
 | `shared` | iOS umbrella framework `Shared` (iOS targets only, SKIE): `initKoin()`, ViewModel factories, `ViewModelOwner` |
@@ -71,6 +71,16 @@ Module scripts apply a convention plugin from `build-logic/` (SDK levels, Java 1
 - **Market list**: the top 250 markets, synced in one call and read from Room as a `Flow<List<Market>>`; filter and sort run in the shared ViewModel (no Paging)
 - **Database**: Room KMP in `data:market-local`, on the system SQLite (`AndroidSQLiteDriver`) on Android and the bundled SQLite (`BundledSQLiteDriver`) on iOS; Android copies the legacy SQLDelight `MarketDatabase` file into `composenews.db` on first open (#360)
 - **HTTP**: Ktor client (KMP-ready, replacing Retrofit)
+
+## Design
+
+The UI follows the #389 redesign. Mockups and tokens are in `documentation/redesign/`.
+
+- **Native UI**: Android uses Material 3 Expressive on the AndroidX Compose BOM, iOS and iPad use Liquid Glass with SwiftUI-native components. There's no Compose Multiplatform (#356)
+- **Shared first**: a behavior the design adds goes into `domain`, `data` or `feature:*:presentation` (`commonMain`) before any UI uses it, so both platforms show the same data
+- **Fixed brand colors**: `ComposeNewsTheme` defaults `dynamicColor` to `false`, since dynamic color would replace the crimson scheme
+- **TV and Wear**: `ComposeNewsTvTheme` (dark only, built from the phone theme) and `ComposeNewsWearTheme`
+- **No Lottie**: empty and error states use `StatePane` on Android and `ContentUnavailableView` on iOS
 
 ## Testing
 

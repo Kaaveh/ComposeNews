@@ -13,6 +13,15 @@ Check the app apk [from here](asset/app_v1.0.0.apk)
 The main architecture of the code is based on MVI + CLEAN architecture. The division criteria is a hybrid strategy based on Feature + Layer by module.
 For the details of architecture, please read [this article](https://medium.com/@kaaveh/migrate-from-mvvm-to-mvi-f938c27c214f).
 
+## 🎨 Design
+
+Each platform has a native UI, and all of them follow one design ([mockups and tokens](documentation/redesign)):
+
+- **Android** (phone, foldable, tablet, desktop, TV and Wear OS): Material 3 Expressive, built with Jetpack Compose, with a fixed crimson color scheme.
+- **iOS and iPad** (iOS 26+): Liquid Glass, built with SwiftUI in `iosApp/`.
+
+Android and iOS render the same state from the shared ViewModels, so they show the same data.
+
 ## Wear OS
 This project includes a WearOS module for Android-based smartwatches like the Galaxy Watch. The `app-watch` module contains `app`, `designsystem`, `navigation`, and `ui` submodules. You can build the `app-watch:app` to have a wearOS version of the application.
 
@@ -26,7 +35,9 @@ For the details of handling the  preview of composable functions in this code-ba
 
 ## 🛠 Technologies
 
-- Jetpack Compose
+- Kotlin Multiplatform
+- Jetpack Compose and Material 3 Expressive
+- SwiftUI and Liquid Glass
 - CLEAN architecture
 - MVI architectural pattern
 - Coroutine Flow
@@ -38,6 +49,7 @@ For the details of handling the  preview of composable functions in this code-ba
 - Unit test
 - Support large screens
 - Support WearOS devices
+- Support Android TV
 - Monochromatic app icon
 - Version catalog & Convention Plugin (For the details, please read [this article](https://proandroiddev.com/mastering-android-dependency-management-b94205595f6b))
 - CI
@@ -52,9 +64,11 @@ For the details of handling the  preview of composable functions in this code-ba
 - [x] Retrofit &rarr; Ktor
 - [x] JUnit &rarr; Kotest
 - [x] Dagger-Hilt &rarr; Koin
-- [ ] Jetpack Compose &rarr; Compose Multiplatform
+- [x] Native UI on each platform: Jetpack Compose on Android, SwiftUI on iOS (no Compose Multiplatform)
 
 ## 📸 Screenshots
+
+These screenshots predate the redesign. The [mockups](documentation/redesign) show the current design.
 
 ### Light theme
 
@@ -63,10 +77,6 @@ For the details of handling the  preview of composable functions in this code-ba
 ### Dark theme
 
 ![](asset/dark_mode.jpg)
-
-### Dynamic theme
-
-![](asset/dynamic_color.jpeg)
 
 ### Large screen support (Foldable, Tablet, and Desktop)
 
