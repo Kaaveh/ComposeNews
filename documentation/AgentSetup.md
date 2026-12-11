@@ -69,7 +69,7 @@ Every copied skill is listed in `THIRD-PARTY-NOTICES.md` with source, version an
 | `gradle-ram-cleanup.md` | After a Gradle task: `./gradlew --stop`, kill the Kotlin daemon the build started, check nothing is left; never kill Android Studio. |
 | `no-large-downloads.md` | Never download SDKs, system images, simulator runtimes, toolchains, Docker images or large datasets unasked; verify as far as installed tools allow and report what's left. |
 | `ponytail.md` | Ponytail full mode (copied from Footballi). |
-| `chrome-devtools.md` | When to use the Chrome DevTools MCP; start Chrome with remote debugging on port 9222 first; the MCP attaches to it and never launches its own browser. |
+| `chrome-devtools.md` | When to use the Chrome DevTools MCP; enable remote debugging in Chrome (`chrome://inspect/#remote-debugging`) first; the MCP attaches via `--autoConnect` and never launches its own browser. |
 
 ## Memory
 
@@ -79,7 +79,7 @@ Every copied skill is listed in `THIRD-PARTY-NOTICES.md` with source, version an
 
 ## MCP: Chrome DevTools
 
-Server command for every harness: `npx -y chrome-devtools-mcp@latest --browser-url=http://127.0.0.1:9222`.
+Server command for every harness: `npx -y chrome-devtools-mcp@latest --autoConnect`.
 
 | Harness | Where |
 |---|---|
@@ -205,7 +205,7 @@ Then list every problem you found with the file to fix and the fix. End with one
 
 ### DeepSeek harness (DSH)
 
-Before any review: start Chrome with remote debugging on port 9222 (R7 needs it). Before the DSH session: add the chrome-devtools server from `.agents/README.md` to the DSH profile.
+Before any review: enable remote debugging in Chrome (`chrome://inspect/#remote-debugging`, R7 needs it). Before the DSH session: add the chrome-devtools server from `.agents/README.md` to the DSH profile.
 
 ```text
 You are reviewing branch agents-setup of this repo for compatibility with this harness (DSH). Do not edit, create or delete any file, and do not run Gradle. Your glob does not follow symlinked directories: use read on a path when glob finds nothing.
@@ -229,7 +229,7 @@ Then list every problem you found with the file to fix and the fix. End with one
 1. **Claude Code's auto memory is off for this repo.** A committed `.claude/settings.json` holds `{"autoMemoryEnabled": false}` (per code.claude.com/docs/en/memory), so `.agents/memory/` is the only memory store for every harness.
 2. **`AGENTS.md` stays lean,** because everything in it costs context in every session of every harness. Phase 3 reviews it line by line.
 3. **All nine `composenews-*` skills stay.** `-navigation` covers Navigation 3 (`NavDisplay`, `NavKey`, `entryProvider`) and the `androidx.navigation` graph code still in `library:navigation`; `-error-handling` covers `LoadableData` (`core:base`), `Errors` and `ApiResponseExtension` (`core:network:ktor`). Rewritten against that code, not against Lackner's `Result`/`DataError`.
-4. **Chrome DevTools attaches to a running Chrome:** `npx -y chrome-devtools-mcp@latest --browser-url=http://127.0.0.1:9222`. The `chrome-devtools` rule says how to start Chrome with remote debugging on port 9222 and that the MCP never launches its own browser.
+4. **Chrome DevTools attaches to a running Chrome:** `npx -y chrome-devtools-mcp@latest --autoConnect`. The `chrome-devtools` rule says how to enable remote debugging (`chrome://inspect/#remote-debugging`) and that the MCP never launches its own browser.
 
 ## Phases
 

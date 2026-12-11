@@ -20,7 +20,7 @@ One setup shared by every harness. `AGENTS.md` (`CLAUDE.md` links to it) is the 
 
 ## Chrome DevTools
 
-Every harness runs `npx -y chrome-devtools-mcp@latest --browser-url=http://127.0.0.1:9222`. It attaches to a Chrome you started with remote debugging on port 9222 (commands in `.claude/rules/chrome-devtools.md`) and never launches its own browser.
+Every harness runs `npx -y chrome-devtools-mcp@latest --autoConnect`. It attaches to a running Chrome with remote debugging enabled (`chrome://inspect/#remote-debugging`, see `.claude/rules/chrome-devtools.md`) and never launches its own browser.
 
 ## DSH
 
@@ -39,7 +39,7 @@ The `chrome-devtools` tools appear only after the server is in your DSH profile 
         args:
           - -y
           - chrome-devtools-mcp@latest
-          - --browser-url=http://127.0.0.1:9222
+          - --autoConnect
         env:
           PATH: /opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin
           npm_config_cache: /tmp/npm-cache

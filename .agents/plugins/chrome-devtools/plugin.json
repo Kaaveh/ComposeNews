@@ -1,6 +1,6 @@
 {
   "name": "chrome-devtools",
   "displayName": "Chrome DevTools",
-  "description": "Chrome DevTools MCP attached to a Chrome you started with remote debugging on port 9222; never launches its own browser.",
+  "description": "Chrome DevTools MCP attached to a running Chrome with remote debugging enabled (--autoConnect); never launches its own browser.",
   "repository": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
 }
