@@ -1,0 +1,1 @@
+../../.claude/rules/context7.md

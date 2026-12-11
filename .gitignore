@@ -23,3 +23,9 @@ release\
 .kotlin
 xcuserdata/
 iosApp/Configuration/Local.xcconfig
+
+# Agent setup (.agents/README.md)
+/.agents/memory/local/
+/.claude/settings.local.json
+/.claude/worktrees/
+__pycache__/
