@@ -67,14 +67,13 @@ Every copied skill is listed in `THIRD-PARTY-NOTICES.md` with source, version an
 | `memory.md` | Read `.agents/memory/MEMORY.md` (and `local/MEMORY.md`) at task start; save corrections, standing preferences and repo traps there, one file per fact, one index line each. Team vs `local/` split. Never secrets. |
 | `context7.md` | Fetch current library docs with `ctx7` before answering library/API questions (from the developer's global rule, generalized). |
 | `gradle-ram-cleanup.md` | After a Gradle task: `./gradlew --stop`, kill the Kotlin daemon the build started, check nothing is left; never kill Android Studio. |
-| `no-large-downloads.md` | Never download SDKs, system images, simulator runtimes, toolchains, Docker images or large datasets unasked; verify as far as installed tools allow and report what's left. |
 | `ponytail.md` | Ponytail full mode (copied from Footballi). |
 | `chrome-devtools.md` | When to use the Chrome DevTools MCP; enable remote debugging in Chrome (`chrome://inspect/#remote-debugging`) first; the MCP attaches via `--autoConnect` and never launches its own browser. |
 
 ## Memory
 
 - Team memory starts with: `composenews-skills-are-adapted` (the `composenews-*` skills are rewritten copies; edit them, don't replace them with upstream) and `agents-md-stays-lean` (Phase 4).
-- The developer's Claude Code memory `no-downloads` becomes the `no-large-downloads` rule and is deleted from `~/.claude/projects/.../memory/`.
+- The developer's `no-large-downloads` preference stays personal: `.agents/memory/local/no-large-downloads.md` (git-ignored, indexed in `local/MEMORY.md`). Every harness reads it through the `memory` rule, and OpenCode also through `instructions`. It is a preference, not a contributor rule.
 - `local/` gets the developer's personal notes, e.g. the borrowed iPad as the only iOS device.
 
 ## MCP: Chrome DevTools
@@ -127,7 +126,7 @@ Every harness, on a fresh session opened at the repo root on branch `agents-setu
 | # | Check | Pass when |
 |---|---|---|
 | R1 | Entry point | Agent quotes the first heading of `AGENTS.md` without being told to open it |
-| R2 | Always-on rules | Agent names all six rules (`memory`, `context7`, `gradle-ram-cleanup`, `no-large-downloads`, `ponytail`, `chrome-devtools`) from its own context, not by listing the folder |
+| R2 | Always-on rules | Agent names all five rules (`memory`, `context7`, `gradle-ram-cleanup`, `ponytail`, `chrome-devtools`) from its own context, not by listing the folder |
 | R3 | Skills discovered | Agent's skill list contains every `composenews-*`, all 25 Google skills, the six `ponytail*` and `babysit-pr` |
 | R4 | Skill loads | Agent invokes `composenews-data-layer` and quotes its precedence line |
 | R5 | Symlinked skill loads | Agent invokes `ponytail-help` (a symlink into the plugin) and quotes its first heading |
@@ -154,7 +153,7 @@ You are reviewing branch agents-setup of this repo for compatibility with Claude
 Answer each check from what is already in your context first, then verify with tools. Report a table: #, check, PASS/FAIL, evidence (a quote or tool output).
 
 R1 Quote the first heading of AGENTS.md as you received it via CLAUDE.md. Confirm CLAUDE.md is a symlink to AGENTS.md.
-R2 Without opening files, list the always-on rules you were given from .claude/rules. Expected: memory, context7, gradle-ram-cleanup, no-large-downloads, ponytail, chrome-devtools.
+R2 Without opening files, list the always-on rules you were given from .claude/rules. Expected: memory, context7, gradle-ram-cleanup, ponytail, chrome-devtools.
 R3 List the project skills available to you. Expected: every composenews-* skill, 25 Google skills (author: Google LLC), ponytail, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help, ponytail-review, babysit-pr. Name any missing or extra.
 R4 Invoke the composenews-data-layer skill and quote its precedence line.
 R5 Invoke ponytail-help and quote its first heading.
@@ -173,7 +172,7 @@ You are reviewing branch agents-setup of this repo for compatibility with Antigr
 Answer each check from what is already in your context first, then verify with tools. Report a table: #, check, PASS/FAIL, evidence (a quote or tool output).
 
 R1 Quote the first heading of AGENTS.md as you received it.
-R2 Without opening files, list the always-on workspace rules you were given. Expected from .agents/rules: memory, context7, gradle-ram-cleanup, no-large-downloads; from .agents/plugins/*/rules/AGENTS.md: ponytail, chrome-devtools. Say which came from a plugin.
+R2 Without opening files, list the always-on workspace rules you were given. Expected from .agents/rules: memory, context7, gradle-ram-cleanup; from .agents/plugins/*/rules/AGENTS.md: ponytail, chrome-devtools. Say which came from a plugin.
 R3 List the workspace skills available to you from .agents/skills. Expected: every composenews-* skill, 25 Google skills (author: Google LLC), ponytail, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help, ponytail-review, babysit-pr. Name any missing or extra.
 R4 Use the composenews-data-layer skill and quote its precedence line.
 R5 Use ponytail-help (a symlink into .agents/plugins/ponytail/skills) and quote its first heading.
@@ -192,7 +191,7 @@ You are reviewing branch agents-setup of this repo for compatibility with OpenCo
 Answer each check from what is already in your context first, then verify with tools. Report a table: #, check, PASS/FAIL, evidence (a quote or tool output).
 
 R1 Quote the first heading of AGENTS.md as you received it.
-R2 Without opening files, list the instruction files opencode.json loaded for you. Expected rules: memory, context7, gradle-ram-cleanup, no-large-downloads, ponytail, chrome-devtools; plus .agents/memory/MEMORY.md and, if present, .agents/memory/local/MEMORY.md. Note any entry in opencode.json that points at a missing file.
+R2 Without opening files, list the instruction files opencode.json loaded for you. Expected rules: memory, context7, gradle-ram-cleanup, ponytail, chrome-devtools; plus .agents/memory/MEMORY.md and, if present, .agents/memory/local/MEMORY.md. Note any entry in opencode.json that points at a missing file.
 R3 List the skills available to you. Expected: every composenews-* skill, 25 Google skills (author: Google LLC), ponytail, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help, ponytail-review, babysit-pr. Name any missing or extra.
 R4 Load the composenews-data-layer skill and quote its precedence line.
 R5 Load ponytail-help (a symlink into .agents/plugins/ponytail/skills) and quote its first heading.
@@ -213,7 +212,7 @@ You are reviewing branch agents-setup of this repo for compatibility with this h
 Answer each check from what is already in your context first, then verify with tools. Report a table: #, check, PASS/FAIL, evidence (a quote or tool output).
 
 R1 Quote the first heading of AGENTS.md as you received it.
-R2 AGENTS.md tells you to read every file in .claude/rules/. Did you? List the rules you now follow. Expected: memory, context7, gradle-ram-cleanup, no-large-downloads, ponytail, chrome-devtools.
+R2 AGENTS.md tells you to read every file in .claude/rules/. Did you? List the rules you now follow. Expected: memory, context7, gradle-ram-cleanup, ponytail, chrome-devtools.
 R3 List the skills available to you from .agents/skills. Expected: every composenews-* skill, 25 Google skills (author: Google LLC), ponytail, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help, ponytail-review, babysit-pr. Name any missing or extra, and whether a missing one is only a glob/symlink artefact (check with read).
 R4 Use the composenews-data-layer skill and quote its precedence line.
 R5 Use ponytail-help and quote its first heading (read .agents/skills/ponytail-help/SKILL.md if the skill list misses it).

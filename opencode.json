@@ -4,7 +4,6 @@
     ".agents/rules/memory.md",
     ".agents/rules/context7.md",
     ".agents/rules/gradle-ram-cleanup.md",
-    ".agents/rules/no-large-downloads.md",
     ".agents/plugins/ponytail/rules/AGENTS.md",
     ".agents/plugins/chrome-devtools/rules/AGENTS.md",
     ".agents/memory/MEMORY.md",
