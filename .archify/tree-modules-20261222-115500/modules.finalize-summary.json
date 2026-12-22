@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "tree",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Projects\\ComposeNews\\.archify\\tree-modules-20261222-115500\\candidate.json",
+    "sha256": "f25aa1c8c668a81df30d17b20dd522b94a2e36cf9835dfdd164557af923e5c39",
+    "bytes": 5503
+  },
+  "artifact": {
+    "path": "D:\\Projects\\ComposeNews\\.archify\\tree-modules-20261222-115500\\modules.html",
+    "sha256": "f1f3674bcf52b19fc8d32284bd9fd5b1bcd930003781331c9eb537f78d45dddf",
+    "bytes": 1233387
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Projects\\ComposeNews\\.archify\\tree-modules-20261222-115500\\modules.finalize.json",
+    "summaryReceipt": "D:\\Projects\\ComposeNews\\.archify\\tree-modules-20261222-115500\\modules.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Projects\\ComposeNews\\.archify\\tree-modules-20261222-115500\\modules.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc",
+    "count": 22
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.4.0",
+    "availableVersion": "3.4.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-22T08:26:07.446Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4267,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

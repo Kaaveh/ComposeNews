@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "dataflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Projects\\ComposeNews\\.archify\\dataflow-markets-20261222-115500\\candidate.json",
+    "sha256": "57cecb66ef9f417e8df43c7de5b5898df46cfc5ca23592b44f69f1225bb737bc",
+    "bytes": 5370
+  },
+  "artifact": {
+    "path": "D:\\Projects\\ComposeNews\\.archify\\dataflow-markets-20261222-115500\\markets.html",
+    "sha256": "531cd5d3fa036730f163a7baf8212f2298131877eee8ee49371ec31cdc7a8163",
+    "bytes": 1210019
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Projects\\ComposeNews\\.archify\\dataflow-markets-20261222-115500\\markets.finalize.json",
+    "summaryReceipt": "D:\\Projects\\ComposeNews\\.archify\\dataflow-markets-20261222-115500\\markets.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Projects\\ComposeNews\\.archify\\dataflow-markets-20261222-115500\\markets.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc",
+    "count": 16
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.4.0",
+    "availableVersion": "3.4.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-22T08:26:07.446Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3695,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 2
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "from": "vm",
+            "to": "room",
+            "label": "Observe stored list",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "bends": 4,
+          "stretch": 1.286
+        },
+        {
+          "relationship": {
+            "from": "room",
+            "to": "vm",
+            "label": "Market rows",
+            "collectionIndex": 2,
+            "artifactIndex": 3
+          },
+          "bends": 4,
+          "stretch": 1.294
+        }
+      ],
+      "truncated": false
+    },
+    "repair": "Advisory only: this mode places or routes these relationships itself. Report them; do not remove relationships or meaning to reduce crossings."
+  }
+}

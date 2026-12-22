@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7782b5cd-944a-4f79-8208-9bc51a573efc",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "D:\\Projects\\ComposeNews\\.archify\\dataflow-markets-20261222-115500\\candidate.json",
+  "output": "D:\\Projects\\ComposeNews\\.archify\\dataflow-markets-20261222-115500\\markets.html",
+  "specification": {
+    "sha256": "57cecb66ef9f417e8df43c7de5b5898df46cfc5ca23592b44f69f1225bb737bc",
+    "bytes": 5370
+  },
+  "artifact": {
+    "sha256": "531cd5d3fa036730f163a7baf8212f2298131877eee8ee49371ec31cdc7a8163",
+    "bytes": 1210019
+  }
+}

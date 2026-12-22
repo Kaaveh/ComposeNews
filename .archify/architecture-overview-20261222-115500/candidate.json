@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ComposeNews architecture",
+    "locale": "en",
+    "output": ".archify/architecture-overview-20261222-115500/overview.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Kaaveh/ComposeNews",
+      "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc"
+    },
+    "legend": {
+      "entries": {
+        "frontend": { "label": "App UI" },
+        "backend": { "label": "Shared logic" },
+        "database": { "label": "On-device store" },
+        "external": { "label": "Remote API" }
+      }
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "phone",
+      "type": "frontend",
+      "label": "Phone app",
+      "sublabel": "Compose, tablet, desktop",
+      "sources": [
+        { "path": "app/src/main/java/ir/composenews/ui/MainActivity.kt", "line": 27, "end_line": 30 },
+        { "path": "app/src/main/java/ir/composenews/ComposeNewsApplication.kt", "line": 31, "end_line": 47 }
+      ]
+    },
+    {
+      "id": "wear",
+      "type": "frontend",
+      "label": "Wear OS",
+      "sublabel": "Compose for Wear",
+      "sources": [
+        { "path": "app-watch/app/src/main/java/ir/composenews/ui/MainActivity.kt", "line": 32, "end_line": 39 }
+      ]
+    },
+    {
+      "id": "tv",
+      "type": "frontend",
+      "label": "Android TV",
+      "sublabel": "Compose for TV",
+      "sources": [
+        { "path": "app-tv/app/src/main/java/ir/composenews/tv/ui/MainActivity.kt", "line": 8, "end_line": 15 }
+      ]
+    },
+    {
+      "id": "ios",
+      "type": "frontend",
+      "label": "iOS app",
+      "sublabel": "SwiftUI, iOS 26+",
+      "sources": [
+        { "path": "iosApp/iosApp/ComposeNewsApp.swift", "line": 3, "end_line": 12 },
+        { "path": "iosApp/iosApp/RootView.swift", "line": 55, "end_line": 60 }
+      ]
+    },
+    {
+      "id": "vms",
+      "type": "backend",
+      "label": "Shared ViewModels",
+      "sublabel": "MVI state and events",
+      "sources": [
+        { "path": "feature/marketlist/presentation/src/commonMain/kotlin/ir/composenews/marketlist/MarketListViewModel.kt", "line": 50, "end_line": 73 },
+        { "path": "shared/src/iosMain/kotlin/ir/composenews/shared/Koin.kt", "line": 43, "end_line": 48 }
+      ]
+    },
+    {
+      "id": "domain",
+      "type": "backend",
+      "label": "Domain use cases",
+      "sublabel": "List, sync, favorites",
+      "sources": [
+        { "path": "domain/market/src/commonMain/kotlin/ir/composenews/domain/use_case/GetMarketListUseCase.kt", "line": 9, "end_line": 13 },
+        { "path": "domain/market/src/commonMain/kotlin/ir/composenews/domain/use_case/SyncMarketListUseCase.kt", "line": 7, "end_line": 10 }
+      ]
+    },
+    {
+      "id": "repo",
+      "type": "backend",
+      "label": "Market repository",
+      "sublabel": "Room first, then network",
+      "sources": [
+        { "path": "data/market-repository/src/commonMain/kotlin/ir/composenews/data/repository/MarketRepositoryImpl.kt", "line": 50, "end_line": 52 },
+        { "path": "data/market-repository/src/commonMain/kotlin/ir/composenews/data/repository/MarketRepositoryImpl.kt", "line": 67, "end_line": 88 }
+      ]
+    },
+    {
+      "id": "room",
+      "type": "database",
+      "label": "Room database",
+      "sublabel": "composenews.db markets",
+      "sources": [
+        { "path": "data/market-local/src/iosMain/kotlin/ir/composenews/localdatasource/database/IosMarketDatabase.kt", "line": 11, "end_line": 18 }
+      ]
+    },
+    {
+      "id": "ktor",
+      "type": "backend",
+      "label": "Ktor MarketsApi",
+      "sublabel": "Top 250 market call",
+      "sources": [
+        { "path": "data/market-remote/src/commonMain/kotlin/ir/composenews/remotedatasource/api/MarketsApiImpl.kt", "line": 28, "end_line": 45 },
+        { "path": "data/market-remote/src/commonMain/kotlin/ir/composenews/remotedatasource/util/HttpRoutes.kt", "line": 3, "end_line": 4 }
+      ]
+    },
+    {
+      "id": "gecko",
+      "type": "external",
+      "label": "CoinGecko API",
+      "sublabel": "api.coingecko.com/v3",
+      "sources": [
+        { "path": "data/market-remote/src/commonMain/kotlin/ir/composenews/remotedatasource/util/HttpRoutes.kt", "line": 3, "end_line": 6 }
+      ]
+    },
+    {
+      "id": "sync",
+      "type": "backend",
+      "label": "Sync scheduler",
+      "sublabel": "WorkManager or foreground",
+      "sources": [
+        { "path": "core/sync/src/commonMain/kotlin/ir/composenews/sync/SyncScheduler.kt", "line": 3, "end_line": 8 },
+        { "path": "core/sync/src/androidMain/kotlin/ir/composenews/sync/worker/SyncWorker.kt", "line": 32, "end_line": 36 }
+      ]
+    }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Android apps", "wraps": ["phone", "wear", "tv"] },
+    { "kind": "region", "label": "iOS app", "wraps": ["ios"] },
+    { "kind": "region", "label": "Shared KMP", "wraps": ["vms", "domain", "repo", "room", "ktor", "sync"] }
+  ],
+  "connections": [
+    {
+      "from": "phone",
+      "to": "vms",
+      "label": "Events",
+      "variant": "emphasis",
+      "detail": "MarketListRoute sends OnGetMarketList through koinViewModel.",
+      "citations": [
+        { "path": "feature/marketlist/ui/src/main/java/ir/composenews/marketlist/MarketListScreen.kt", "line": 86, "end_line": 88 }
+      ]
+    },
+    {
+      "from": "wear",
+      "to": "vms",
+      "label": "Events",
+      "citations": [
+        { "path": "app-watch/app/src/main/java/ir/composenews/ComposeNewsWearApplication.kt", "line": 21, "end_line": 30 }
+      ]
+    },
+    {
+      "from": "tv",
+      "to": "vms",
+      "label": "Events",
+      "citations": [
+        { "path": "app-tv/app/src/main/java/ir/composenews/tv/ComposeNewsTvApplication.kt", "line": 21, "end_line": 30 }
+      ]
+    },
+    {
+      "from": "ios",
+      "to": "vms",
+      "label": "Events",
+      "variant": "emphasis",
+      "detail": "RootView creates MarketListModel and sends OnGetMarketList.",
+      "citations": [
+        { "path": "iosApp/iosApp/RootView.swift", "line": 57, "end_line": 59 },
+        { "path": "iosApp/iosApp/ScreenModel.swift", "line": 47, "end_line": 48 }
+      ]
+    },
+    {
+      "from": "vms",
+      "to": "phone",
+      "label": "State",
+      "detail": "The list screen collects MarketListContract.State.",
+      "citations": [
+        { "path": "feature/marketlist/ui/src/main/java/ir/composenews/marketlist/MarketListScreen.kt", "line": 86, "end_line": 91 }
+      ]
+    },
+    {
+      "from": "vms",
+      "to": "ios",
+      "label": "State",
+      "citations": [
+        { "path": "iosApp/iosApp/ScreenModel.swift", "line": 16, "end_line": 26 }
+      ]
+    },
+    {
+      "from": "vms",
+      "to": "domain",
+      "label": "Use cases",
+      "variant": "emphasis",
+      "citations": [
+        { "path": "feature/marketlist/presentation/src/commonMain/kotlin/ir/composenews/marketlist/MarketListViewModel.kt", "line": 66, "end_line": 76 }
+      ]
+    },
+    {
+      "from": "domain",
+      "to": "vms",
+      "label": "Market list",
+      "variant": "emphasis",
+      "detail": "GetMarketListUseCase returns the stored markets Flow to the ViewModel.",
+      "citations": [
+        { "path": "domain/market/src/commonMain/kotlin/ir/composenews/domain/use_case/GetMarketListUseCase.kt", "line": 12, "end_line": 13 },
+        { "path": "feature/marketlist/presentation/src/commonMain/kotlin/ir/composenews/marketlist/MarketListViewModel.kt", "line": 76, "end_line": 77 }
+      ]
+    },
+    {
+      "from": "domain",
+      "to": "repo",
+      "label": "Repository",
+      "variant": "emphasis",
+      "citations": [
+        { "path": "domain/market/src/commonMain/kotlin/ir/composenews/domain/use_case/GetMarketListUseCase.kt", "line": 13, "end_line": 13 },
+        { "path": "domain/market/src/commonMain/kotlin/ir/composenews/domain/repository/MarketRepository.kt", "line": 10, "end_line": 17 }
+      ]
+    },
+    {
+      "from": "repo",
+      "to": "domain",
+      "label": "Mapped markets",
+      "variant": "emphasis",
+      "citations": [
+        { "path": "data/market-repository/src/commonMain/kotlin/ir/composenews/data/repository/MarketRepositoryImpl.kt", "line": 50, "end_line": 52 }
+      ]
+    },
+    {
+      "from": "repo",
+      "to": "room",
+      "label": "Read and write",
+      "variant": "emphasis",
+      "detail": "getMarketList maps dao.getMarketList. A non-empty sync writes replaceTopMarkets.",
+      "citations": [
+        { "path": "data/market-repository/src/commonMain/kotlin/ir/composenews/data/repository/MarketRepositoryImpl.kt", "line": 50, "end_line": 52 },
+        { "path": "data/market-repository/src/commonMain/kotlin/ir/composenews/data/repository/MarketRepositoryImpl.kt", "line": 85, "end_line": 87 }
+      ]
+    },
+    {
+      "from": "room",
+      "to": "repo",
+      "label": "Market rows",
+      "variant": "emphasis",
+      "detail": "Room is the list source of truth. The repository maps DAO rows to Market.",
+      "citations": [
+        { "path": "data/market-repository/src/commonMain/kotlin/ir/composenews/data/repository/MarketRepositoryImpl.kt", "line": 50, "end_line": 52 }
+      ]
+    },
+    {
+      "from": "repo",
+      "to": "ktor",
+      "label": "Fetch top 250",
+      "variant": "emphasis",
+      "citations": [
+        { "path": "data/market-repository/src/commonMain/kotlin/ir/composenews/data/repository/MarketRepositoryImpl.kt", "line": 83, "end_line": 84 }
+      ]
+    },
+    {
+      "from": "ktor",
+      "to": "gecko",
+      "label": "HTTPS",
+      "variant": "emphasis",
+      "citations": [
+        { "path": "data/market-remote/src/commonMain/kotlin/ir/composenews/remotedatasource/di/RemoteDatasourceModule.kt", "line": 25, "end_line": 28 },
+        { "path": "data/market-remote/src/commonMain/kotlin/ir/composenews/remotedatasource/api/MarketsApiImpl.kt", "line": 35, "end_line": 42 }
+      ]
+    },
+    {
+      "from": "phone",
+      "to": "sync",
+      "label": "Schedule sync",
+      "detail": "Only the phone app starts SyncScheduler. WorkManager then runs SyncWorker.",
+      "citations": [
+        { "path": "app/src/main/java/ir/composenews/ComposeNewsApplication.kt", "line": 41, "end_line": 47 }
+      ]
+    },
+    {
+      "from": "ios",
+      "to": "sync",
+      "label": "Foreground sync",
+      "citations": [
+        { "path": "shared/src/iosMain/kotlin/ir/composenews/shared/Koin.kt", "line": 35, "end_line": 40 }
+      ]
+    },
+    {
+      "from": "sync",
+      "to": "domain",
+      "label": "Refresh list",
+      "variant": "dashed",
+      "citations": [
+        { "path": "core/sync/src/androidMain/kotlin/ir/composenews/sync/worker/SyncWorker.kt", "line": 32, "end_line": 36 },
+        { "path": "core/sync/src/iosMain/kotlin/ir/composenews/sync/ForegroundSyncScheduler.kt", "line": 23, "end_line": 29 }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "List vs chart",
+      "items": [
+        "Market lists and favorites read Room. Sync writes the top 250 into that table.",
+        "Chart and detail fetch CoinGecko on each request and are not cached."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Failed or empty sync",
+      "items": [
+        "A failed refresh keeps stored markets on screen. An empty list shows the error instead.",
+        "An empty CoinGecko answer is ignored so ranks are not cleared. A 429 starts a retry countdown."
+      ]
+    }
+  ]
+}

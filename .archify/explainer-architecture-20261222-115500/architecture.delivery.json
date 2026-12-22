@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "21254d6b-8d3d-4508-a876-fe431df5883f",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\Projects\\ComposeNews\\.archify\\explainer-architecture-20261222-115500\\candidate.archify.md",
+  "output": "D:\\Projects\\ComposeNews\\.archify\\explainer-architecture-20261222-115500\\architecture.html",
+  "specification": {
+    "sha256": "21b4a6ec1e87901cbc8f0d9f743e129191f37a38c1c76e23660df4b0e706c0f2",
+    "bytes": 6379
+  },
+  "artifact": {
+    "sha256": "e212d2dd925fff8e0902f131bf31bdc1a5c285b1c74846cfb6bd3c4f10e254eb",
+    "bytes": 1463059
+  },
+  "explainer": {
+    "preparedSha256": "eaaba1070e7a35c406fbdde977acc7558cb889af032f087f8614bebcf82427c5",
+    "dependencies": [
+      {
+        "kind": "repository",
+        "id": "listvm",
+        "path": "feature/marketlist/presentation/src/commonMain/kotlin/ir/composenews/marketlist/MarketListViewModel.kt",
+        "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc",
+        "sha256": "d5fd4c4bdc646089f24872e69a102883d9a61cd7e8d418354839ea8f222ddd6f",
+        "bytes": 1776
+      },
+      {
+        "kind": "repository",
+        "id": "settings",
+        "path": "settings.gradle.kts",
+        "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc",
+        "sha256": "379ec34db5a812adf9f23fb2d660b66f5f6e98b1960e01e269c80df9048e8eab",
+        "bytes": 804
+      },
+      {
+        "kind": "repository",
+        "id": "applaunch",
+        "path": "app/src/main/java/ir/composenews/ComposeNewsApplication.kt",
+        "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc",
+        "sha256": "c01b8987cecad416f7113539c9fee7845fb29e3d481c0e20f28bbcdf59948e22",
+        "bytes": 570
+      },
+      {
+        "kind": "repository",
+        "id": "ioslaunch",
+        "path": "iosApp/iosApp/ComposeNewsApp.swift",
+        "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc",
+        "sha256": "1232cbc7960ae988837bb87847fabe3c23bd2e789f250e85beb4d0ea36ccff58",
+        "bytes": 155
+      },
+      {
+        "kind": "repository",
+        "id": "repo",
+        "path": "data/market-repository/src/commonMain/kotlin/ir/composenews/data/repository/MarketRepositoryImpl.kt",
+        "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc",
+        "sha256": "aa486ea25556b5cba813915c4b6529dce961553b161aeaab5e84712a5dbb5885",
+        "bytes": 1879
+      },
+      {
+        "kind": "repository",
+        "id": "api",
+        "path": "data/market-remote/src/commonMain/kotlin/ir/composenews/remotedatasource/api/MarketsApiImpl.kt",
+        "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc",
+        "sha256": "2e580b8c232114f33dd72b68eb47339bb0a4b203421ee55606514a2a1a4abef4",
+        "bytes": 692
+      },
+      {
+        "kind": "repository",
+        "id": "routes",
+        "path": "data/market-remote/src/commonMain/kotlin/ir/composenews/remotedatasource/util/HttpRoutes.kt",
+        "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc",
+        "sha256": "8f37dc6dfb41afe359fb290881a4ac257945e5d2d1a36085f9220a31e7bb651d",
+        "bytes": 153
+      },
+      {
+        "kind": "repository",
+        "id": "konsist",
+        "path": "konsist/src/test/java/ir/composenews/konsist/KonsistKmpTest.kt",
+        "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc",
+        "sha256": "e1b2652d675c30abf05efeac0e0b096687bab67e5da9c4cbc9f06206acf4cda9",
+        "bytes": 295
+      },
+      {
+        "kind": "repository",
+        "id": "wear",
+        "path": "app-watch/app/src/main/java/ir/composenews/ComposeNewsWearApplication.kt",
+        "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc",
+        "sha256": "13aa0f1eb34fe73c1cef64f1bf86db9c248f191c62cd294bf24d38d8c7bb22fe",
+        "bytes": 555
+      },
+      {
+        "kind": "repository",
+        "id": "tv",
+        "path": "app-tv/app/src/main/java/ir/composenews/tv/ComposeNewsTvApplication.kt",
+        "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc",
+        "sha256": "c83a818eccbb3f3b79ee9f7dee42e0db06f237f2248778f9ca1f8564a31309e9",
+        "bytes": 548
+      },
+      {
+        "kind": "repository",
+        "id": "retry",
+        "path": "core/network/ktor/src/commonMain/kotlin/ir/composenews/network/ErrorMapper.kt",
+        "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc",
+        "sha256": "8f1ecba161b94cb6b1a9448c716a9aadbb0451ec176cd2d15d422bfe5aee2bef",
+        "bytes": 420
+      },
+      {
+        "kind": "repository",
+        "id": "worker",
+        "path": "core/sync/src/androidMain/kotlin/ir/composenews/sync/worker/SyncWorker.kt",
+        "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc",
+        "sha256": "ea7c9e8d778660c154cd4bd043d20378b8f6e6812da82026a2231f4ad406ebab",
+        "bytes": 217
+      },
+      {
+        "kind": "repository",
+        "id": "iossync",
+        "path": "core/sync/src/iosMain/kotlin/ir/composenews/sync/ForegroundSyncScheduler.kt",
+        "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc",
+        "sha256": "b5a653f3dc9c68ef94511d5a65a48232c932f85b4367cab1a78a5e75886c5e88",
+        "bytes": 448
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "system-map-flow",
+        "inline": true,
+        "sha256": "9444cd65fb79e38ff51b9b61192f2aa522a88e10e7aca46522edb965e3f06674",
+        "bytes": 2345
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "module-tree",
+        "inline": true,
+        "sha256": "0c6c35b354f37210da8f643ce3791455c7a8dd1834239f0233479fb882a3b319",
+        "bytes": 944
+      }
+    ]
+  }
+}
