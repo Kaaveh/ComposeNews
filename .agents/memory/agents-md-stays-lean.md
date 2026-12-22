@@ -12,6 +12,6 @@ A line stays in `AGENTS.md` only if all three hold:
 3. No skill or rule already says it. (A cross-cutting line that a skill elaborates may stay, since skills load only on demand.)
 
 **How to apply:**
-- Anything else moves, never vanishes: area detail to the matching `composenews-*` skill, standing behaviour to a `.claude/rules/` rule, human-facing docs (CI, commands) to `README.md` or `documentation/`.
+- Anything else moves, never vanishes: area detail to the matching `composenews-*` skill, standing behaviour to a `.agents/rules/` rule, human-facing docs (CI, commands) to `README.md` or `documentation/`.
 - Fact-check every line you keep or add against the code before writing it.
 - Report the before/after size (lines and bytes) when editing `AGENTS.md`.

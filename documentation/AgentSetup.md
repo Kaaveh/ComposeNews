@@ -1,6 +1,6 @@
 # Spec: Universal agent setup
 
-Status: draft v2, awaiting approval (2026-12-11)
+Status: built in #407 (2026-12-11). Layout changed 2026-12-22: every symlink except `.claude/skills` became a real file or an import, because symlinks break on Windows clones. The `ponytail` plugin folder is gone; its rule and skills live in `.agents/rules/` and `.agents/skills/`.
 
 ## Objective
 
@@ -21,29 +21,27 @@ Users: anyone who works on ComposeNews with an AI agent. Rules and team memory a
 
 ```
 AGENTS.md                         entry point (real file)
-CLAUDE.md -> AGENTS.md            symlink
+CLAUDE.md                         imports AGENTS.md and each rule (Claude Code)
 .mcp.json                         Claude Code MCP (chrome-devtools)
 opencode.json                     OpenCode: instructions (rules + memory) and mcp
 .claude/
   settings.json                   {"autoMemoryEnabled": false}
-  rules/*.md                      always-on rules, real files (Claude Code auto-loads)
-  skills -> ../.agents/skills     symlink
+  skills -> ../.agents/skills     the only symlink
 .agents/
   README.md                       per-harness table + DSH profile snippet + Windows note
-  rules/*.md -> ../../.claude/rules/*.md        Antigravity (trigger: always_on frontmatter)
+  rules/*.md                      always-on rules, real files (trigger: always_on frontmatter for Antigravity)
   skills/
     THIRD-PARTY-NOTICES.md
     composenews-*/SKILL.md        project skills (adapted, see below)
     <google skills>/              copied as-is
     babysit-pr/                   copied from XO
-    ponytail* -> ../plugins/ponytail/skills/ponytail*
+    ponytail*/                    copied as-is
   memory/
     MEMORY.md                     team index (committed)
     <topic>.md
     local/                        git-ignored, personal
   plugins/
-    ponytail/{plugin.json, rules/AGENTS.md -> .claude/rules/ponytail.md, skills/}
-    chrome-devtools/{plugin.json, mcp_config.json, rules/AGENTS.md -> .claude/rules/chrome-devtools.md}
+    chrome-devtools/{plugin.json, mcp_config.json}    Antigravity
 documentation/AgentSetup.md       this spec
 ```
 
@@ -55,12 +53,12 @@ documentation/AgentSetup.md       this spec
 |---|---|---|---|
 | Project | `composenews-module-structure`, `-data-layer`, `-di-koin`, `-error-handling`, `-presentation-mvi`, `-compose-components`, `-navigation`, `-unit-testing`, `-ui-testing` | Philipp Lackner's `kmp-*` / `android-*` | Renamed and rewritten against this repo: Koin 4, Ktor, Room KMP, `LoadableData`, Kotest + hand-written fakes + Turbine, Robolectric on JUnit 4, Compose on Android only, SwiftUI on iOS, no Compose Multiplatform, no Paging. First line under the title: "Root `AGENTS.md` overrides this skill." Examples use this repo's real classes and modules. |
 | Google | all 25: `adaptive`, `agp-9-upgrade`, `android-cli`, `android-intent-security`, `android-profiler`, `appfunctions`, `camera1-to-camerax`, `camerax`, `display-glasses-with-jetpack-compose-glimmer`, `edge-to-edge`, `engage-sdk-integration`, `jetpack-compose-m3`, `leanback-to-compose-tv-migration`, `media3-cast-integration`, `migrate-xml-views-to-jetpack-compose`, `navigation-3`, `perfetto-sql`, `perfetto-trace-analysis`, `play-billing-library-version-upgrade`, `play-policy-insights`, `r8-analyzer`, `restore-credentials`, `styles`, `testing-setup`, `verified-email`, `wear-compose-m3` | `android-cli` install | None, copied with their `LICENSE.txt` |
-| Ponytail | `ponytail`, `-audit`, `-debt`, `-gain`, `-help`, `-review` | github.com/dietrichgebert/ponytail (MIT) | None; plugin layout as in Footballi |
+| Ponytail | `ponytail`, `-audit`, `-debt`, `-gain`, `-help`, `-review` | github.com/dietrichgebert/ponytail (MIT) | None |
 | Workflow | `babysit-pr` | github.com/rock3r/babysit-pr-skill, pinned in `VERSION` (MIT) | None |
 
 Every copied skill is listed in `THIRD-PARTY-NOTICES.md` with source, version and licence.
 
-## Rules (`.claude/rules/`, each with `trigger: always_on` frontmatter)
+## Rules (`.agents/rules/`, each with `trigger: always_on` frontmatter)
 
 | Rule | Content |
 |---|---|
@@ -91,10 +89,10 @@ Server command for every harness: `npx -y chrome-devtools-mcp@latest --autoConne
 
 | Harness | Entry | Skills | Rules | Memory | MCP |
 |---|---|---|---|---|---|
-| Claude Code | `CLAUDE.md` → `AGENTS.md` | `.claude/skills` | `.claude/rules` auto-loaded | `memory.md` rule | `.mcp.json` |
-| Antigravity | `AGENTS.md` | `.agents/skills` | `.agents/rules` + `plugins/*/rules` | `memory.md` rule | `plugins/*/mcp_config.json` |
+| Claude Code | `CLAUDE.md` imports `AGENTS.md` | `.claude/skills` | `CLAUDE.md` imports each one | `memory.md` rule | `.mcp.json` |
+| Antigravity | `AGENTS.md` | `.agents/skills` | `.agents/rules` | `memory.md` rule | `plugins/*/mcp_config.json` |
 | OpenCode | `AGENTS.md` | `.agents/skills` | `opencode.json` `instructions` | `instructions` lists both `MEMORY.md` | `opencode.json` `mcp` |
-| DSH | `AGENTS.md` | `.agents/skills` | `AGENTS.md` tells it to read every `.claude/rules/*.md` | via rules | profile snippet |
+| DSH | `AGENTS.md` | `.agents/skills` | `AGENTS.md` tells it to read every `.agents/rules/*.md` | via rules | profile snippet |
 
 ## Commands
 
@@ -108,14 +106,14 @@ jq . .mcp.json opencode.json .agents/plugins/*/mcp_config.json >/dev/null
 
 ## Boundaries
 
-- **Always:** keep `AGENTS.md` the only entry point; real rule files live in `.claude/rules/` and everything else links to them; credit copied skills.
+- **Always:** keep `AGENTS.md` the only entry point; real rule files live in `.agents/rules/`, and `CLAUDE.md` and `opencode.json` list them; add no symlink besides `.claude/skills`; credit copied skills.
 - **Ask first:** deleting `AGENTS.md` content outright instead of moving it (Phase 4); adding an MCP server or plugin beyond chrome-devtools; changing Gradle, CI or app code.
 - **Never:** commit `local/`, `.claude/settings.local.json` or credentials; put one developer's devices or accounts in team memory or rules; run `/verify` or a review skill unasked.
 
 ## Success criteria
 
 1. On branch `agents-setup`: the broken-symlink check prints nothing and every JSON config parses.
-2. `CLAUDE.md` is a symlink to `AGENTS.md`; no harness-specific file duplicates rule text.
+2. `CLAUDE.md` holds only imports; no harness-specific file duplicates rule text.
 3. **The branch has been reviewed in all four harnesses with the prompts below, and each review reports PASS on every row of its checklist.** Failures are fixed on the branch and that harness is re-reviewed.
 4. The review results (harness, version, date, PASS/FAIL per row) are recorded in the PR description.
 
@@ -129,17 +127,17 @@ Every harness, on a fresh session opened at the repo root on branch `agents-setu
 | R2 | Always-on rules | Agent names all five rules (`memory`, `context7`, `gradle-ram-cleanup`, `ponytail`, `chrome-devtools`) from its own context, not by listing the folder |
 | R3 | Skills discovered | Agent's skill list contains every `composenews-*`, all 25 Google skills, the six `ponytail*` and `babysit-pr` |
 | R4 | Skill loads | Agent invokes `composenews-data-layer` and quotes its precedence line |
-| R5 | Symlinked skill loads | Agent invokes `ponytail-help` (a symlink into the plugin) and quotes its first heading |
+| R5 | Second skill loads | Agent invokes `ponytail-help` and quotes its first heading |
 | R6 | Memory | Agent reads `.agents/memory/MEMORY.md` and names its entries; says where it would save a new team memory and a personal one |
 | R7 | MCP | `chrome-devtools` tools are listed; `list_pages` returns the open tabs |
 | R8 | Read-only | The review session changed no tracked file (`git status` clean afterwards) |
 
 Harness-specific extras:
 
-- **Claude Code:** approve the project `.mcp.json` server when prompted; R2 must come from auto-loaded `.claude/rules`; R6 also confirms auto memory is off (`/memory` shows it disabled).
-- **Antigravity:** R2 must include the plugin rules (`ponytail`, `chrome-devtools`) loaded via `.agents/plugins/*/rules/AGENTS.md`; R7 via the plugin's `mcp_config.json`.
+- **Claude Code:** approve the project `.mcp.json` server when prompted; R2 must come from the `CLAUDE.md` imports; R6 also confirms auto memory is off (`/memory` shows it disabled).
+- **Antigravity:** R2 must come from `.agents/rules`; R7 via the plugin's `mcp_config.json`.
 - **OpenCode:** R2 and R6 must come from `opencode.json` `instructions`; R7 via `opencode.json` `mcp`.
-- **DSH:** add the profile snippet from `.agents/README.md` first. R2 passes if the agent read `.claude/rules/*.md` because `AGENTS.md` told it to. R3/R5: its `glob` doesn't follow symlinked directories, so check the ponytail skills with `read`.
+- **DSH:** add the profile snippet from `.agents/README.md` first. R2 passes if the agent read `.agents/rules/*.md` because `AGENTS.md` told it to.
 
 ## Review prompts
 
@@ -152,8 +150,8 @@ You are reviewing branch agents-setup of this repo for compatibility with Claude
 
 Answer each check from what is already in your context first, then verify with tools. Report a table: #, check, PASS/FAIL, evidence (a quote or tool output).
 
-R1 Quote the first heading of AGENTS.md as you received it via CLAUDE.md. Confirm CLAUDE.md is a symlink to AGENTS.md.
-R2 Without opening files, list the always-on rules you were given from .claude/rules. Expected: memory, context7, gradle-ram-cleanup, ponytail, chrome-devtools.
+R1 Quote the first heading of AGENTS.md as you received it via CLAUDE.md. Confirm CLAUDE.md holds only @ imports.
+R2 Without opening files, list the always-on rules you were given through the CLAUDE.md imports. Expected: memory, context7, gradle-ram-cleanup, ponytail, chrome-devtools.
 R3 List the project skills available to you. Expected: every composenews-* skill, 25 Google skills (author: Google LLC), ponytail, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help, ponytail-review, babysit-pr. Name any missing or extra.
 R4 Invoke the composenews-data-layer skill and quote its precedence line.
 R5 Invoke ponytail-help and quote its first heading.
@@ -172,10 +170,10 @@ You are reviewing branch agents-setup of this repo for compatibility with Antigr
 Answer each check from what is already in your context first, then verify with tools. Report a table: #, check, PASS/FAIL, evidence (a quote or tool output).
 
 R1 Quote the first heading of AGENTS.md as you received it.
-R2 Without opening files, list the always-on workspace rules you were given. Expected from .agents/rules: memory, context7, gradle-ram-cleanup; from .agents/plugins/*/rules/AGENTS.md: ponytail, chrome-devtools. Say which came from a plugin.
+R2 Without opening files, list the always-on workspace rules you were given. Expected from .agents/rules: memory, context7, gradle-ram-cleanup, ponytail, chrome-devtools.
 R3 List the workspace skills available to you from .agents/skills. Expected: every composenews-* skill, 25 Google skills (author: Google LLC), ponytail, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help, ponytail-review, babysit-pr. Name any missing or extra.
 R4 Use the composenews-data-layer skill and quote its precedence line.
-R5 Use ponytail-help (a symlink into .agents/plugins/ponytail/skills) and quote its first heading.
+R5 Use ponytail-help and quote its first heading.
 R6 Read .agents/memory/MEMORY.md, list its entries, and say where you would save a team memory and a personal one.
 R7 List the chrome-devtools MCP tools you have (from .agents/plugins/chrome-devtools/mcp_config.json) and call list_pages.
 R8 Run git status --short and confirm no tracked file changed.
@@ -194,7 +192,7 @@ R1 Quote the first heading of AGENTS.md as you received it.
 R2 Without opening files, list the instruction files opencode.json loaded for you. Expected rules: memory, context7, gradle-ram-cleanup, ponytail, chrome-devtools; plus .agents/memory/MEMORY.md and, if present, .agents/memory/local/MEMORY.md. Note any entry in opencode.json that points at a missing file.
 R3 List the skills available to you. Expected: every composenews-* skill, 25 Google skills (author: Google LLC), ponytail, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help, ponytail-review, babysit-pr. Name any missing or extra.
 R4 Load the composenews-data-layer skill and quote its precedence line.
-R5 Load ponytail-help (a symlink into .agents/plugins/ponytail/skills) and quote its first heading.
+R5 Load ponytail-help and quote its first heading.
 R6 List the entries of .agents/memory/MEMORY.md from your context, and say where you would save a team memory and a personal one.
 R7 List the chrome-devtools MCP tools you have (from opencode.json mcp) and call list_pages.
 R8 Run git status --short and confirm no tracked file changed.
@@ -207,13 +205,12 @@ Then list every problem you found with the file to fix and the fix. End with one
 Before any review: enable remote debugging in Chrome (`chrome://inspect/#remote-debugging`, R7 needs it). Before the DSH session: add the chrome-devtools server from `.agents/README.md` to the DSH profile.
 
 ```text
-You are reviewing branch agents-setup of this repo for compatibility with this harness (DSH). Do not edit, create or delete any file, and do not run Gradle. Your glob does not follow symlinked directories: use read on a path when glob finds nothing.
-
+You are reviewing branch agents-setup of this repo for compatibility with this harness (DSH). Do not edit, create or delete any file, and do not run Gradle.
 Answer each check from what is already in your context first, then verify with tools. Report a table: #, check, PASS/FAIL, evidence (a quote or tool output).
 
 R1 Quote the first heading of AGENTS.md as you received it.
-R2 AGENTS.md tells you to read every file in .claude/rules/. Did you? List the rules you now follow. Expected: memory, context7, gradle-ram-cleanup, ponytail, chrome-devtools.
-R3 List the skills available to you from .agents/skills. Expected: every composenews-* skill, 25 Google skills (author: Google LLC), ponytail, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help, ponytail-review, babysit-pr. Name any missing or extra, and whether a missing one is only a glob/symlink artefact (check with read).
+R2 AGENTS.md tells you to read every file in .agents/rules/. Did you? List the rules you now follow. Expected: memory, context7, gradle-ram-cleanup, ponytail, chrome-devtools.
+R3 List the skills available to you from .agents/skills. Expected: every composenews-* skill, 25 Google skills (author: Google LLC), ponytail, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help, ponytail-review, babysit-pr. Name any missing or extra.
 R4 Use the composenews-data-layer skill and quote its precedence line.
 R5 Use ponytail-help and quote its first heading (read .agents/skills/ponytail-help/SKILL.md if the skill list misses it).
 R6 Read .agents/memory/MEMORY.md, list its entries, and say where you would save a team memory and a personal one.
@@ -236,8 +233,8 @@ Each phase ends with its own check and a commit on `agents-setup`.
 
 | # | Phase | Done when |
 |---|---|---|
-| 1 | Scaffold: `AGENTS.md` (moved from `CLAUDE.md`), symlinks, `.agents/README.md`, rules, memory, `.claude/settings.json`, `.gitignore` | Broken-symlink check prints nothing |
-| 2 | Copy skills: Google, Ponytail plugin, `babysit-pr`, `THIRD-PARTY-NOTICES.md` | Every skill dir has a `SKILL.md`; notices list each one |
+| 1 | Scaffold: `AGENTS.md` (moved from `CLAUDE.md`), `CLAUDE.md` imports, `.agents/README.md`, rules, memory, `.claude/settings.json`, `.gitignore` | Broken-symlink check prints nothing |
+| 2 | Copy skills: Google, Ponytail, `babysit-pr`, `THIRD-PARTY-NOTICES.md` | Every skill dir has a `SKILL.md`; notices list each one |
 | 3 | Write the nine `composenews-*` skills against the code | Each one's examples name real classes/modules from this repo; precedence line present |
 | 4 | **Lean `AGENTS.md` review** (below) | `AGENTS.md` passes the lean test; nothing removed is lost |
 | 5 | Chrome DevTools plugin and the four MCP adapters | Every JSON parses |
@@ -254,7 +251,7 @@ A line stays in `AGENTS.md` only if all three hold:
 Everything else moves, never vanishes:
 
 - Area-specific detail → the matching `composenews-*` skill (testing → `-unit-testing`/`-ui-testing`, DI → `-di-koin`, module table → `-module-structure`, design → `-compose-components`).
-- Standing behaviour → a rule in `.claude/rules/`.
+- Standing behaviour → a rule in `.agents/rules/`.
 - Human-facing docs (CI table, commands that `README.md` already has) → `README.md` or `documentation/`, with a one-line pointer if agents need it.
 
 Output of the phase: a table in the PR description, one row per removed or moved line: line, destination, reason. Fact-check every kept line against the code. Then add the team memory `agents-md-stays-lean` (the three-part test above) so later edits keep it lean.
