@@ -19,7 +19,7 @@ UI tests cover Android Compose only. SwiftUI views have no UI tests; the iOS glu
 | App flow test | `app/src/androidTest` | `MainActivityTest` with the real `MainActivity` and a fake data layer | `./gradlew :app:connectedLiveDebugAndroidTest` |
 | Startup benchmark / baseline profile | `baselineprofile` | Macrobenchmark against `app`'s `fixture` flavor | on a device |
 
-Write a Robolectric screen test first: it runs on the JVM in CI. Robolectric tests stay on JUnit 4 because Kotest has no Robolectric runner here; the module adds `junit-vintage-engine` (`testRuntimeOnly`) so the JUnit Platform runs them. Device tests need an emulator or phone: if none is available, don't download a system image (the `no-large-downloads` rule); say the device run is left open.
+Write a Robolectric screen test first: it runs on the JVM in CI. Robolectric tests stay on JUnit 4 because Kotest has no Robolectric runner here; the module adds `junit-vintage-engine` (`testRuntimeOnly`) so the JUnit Platform runs them. Device tests need an emulator or phone: if none is available, say the device run is left open.
 
 ## Screen tests
 

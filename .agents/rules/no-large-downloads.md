@@ -1,1 +1,0 @@
-../../.claude/rules/no-large-downloads.md
