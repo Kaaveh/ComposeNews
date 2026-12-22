@@ -10,7 +10,7 @@ struct MarketDetailView: View {
     /// The split view shows both columns (iPad): the favorite sits in the toolbar and the tab bar stays.
     let wide: Bool
     // Created in `.task`, not here: SwiftUI evaluates a `@State` initial value on every rebuild of the struct.
-    @State private var model: MarketDetailModel?
+    @State private var model: MarketDetailScreenModel?
 
     var body: some View {
         let state = model?.state
@@ -52,15 +52,13 @@ struct MarketDetailView: View {
         .task {
             // Once per view, so coming back to the screen doesn't fetch again.
             guard model == nil else { return }
-            let model = MarketDetailModel()
-            model.send(MarketDetailContractEvent.SetMarket(market: market))
-            model.send(MarketDetailContractEvent.GetMarketChart(marketId: market.id))
-            model.send(MarketDetailContractEvent.GetMarketDetail(marketId: market.id))
+            let model = MarketDetailScreenModel()
+            model.send(MarketDetailContractEvent.OnSetMarket(market: market))
             self.model = model
         }
         // A sync or a favorite toggle brings a new copy of the same market.
         .onChange(of: market) { _, market in
-            model?.send(MarketDetailContractEvent.SetMarket(market: market))
+            model?.send(MarketDetailContractEvent.OnSetMarket(market: market))
         }
     }
 }
@@ -154,7 +152,7 @@ private let chartHeight: CGFloat = 188
 
 /// The price line for the range, edge to edge, and the 1D / 1W / 1M / 1Y picker under it.
 private struct PriceChartSection: View {
-    let chart: LoadableData<MarketChart>
+    let chart: LoadableData<MarketChartModel>
     let range: MarketDetailContractChartRange
     let onRangeSelect: (MarketDetailContractChartRange) -> Void
 
@@ -276,7 +274,7 @@ private struct PriceChart: View {
 
 /// `Market Data`: Market Cap, High 24h, Low 24h and Rank, as grouped rows.
 private struct MarketDataSection: View {
-    let detail: LoadableData<MarketDetail>
+    let detail: LoadableData<Shared.MarketDetailModel>
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -304,7 +302,7 @@ private struct MarketDataSection: View {
     private static let placeholder = ["$1.23T", "$12,345.67", "$12,345.67", "#1"]
 
     /// The four values in row order; `—` when CoinGecko sent no market data.
-    private static func values(_ detail: MarketDetail) -> [String] {
+    private static func values(_ detail: Shared.MarketDetailModel) -> [String] {
         let data = detail.marketData
         return [
             data?.marketCapUSD.map { Double($0.int64Value).formatted(compactUSD) } ?? "—",

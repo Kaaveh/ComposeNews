@@ -2,16 +2,16 @@ package ir.composenews.shared
 
 import ir.composenews.base.di.dispatcherModule
 import ir.composenews.data.di.dataModule
+import ir.composenews.data.local.di.localDatasourceIosModule
+import ir.composenews.data.local.di.localDatasourceModule
+import ir.composenews.data.remote.di.remoteDatasourceIosModule
+import ir.composenews.data.remote.di.remoteDatasourceModule
 import ir.composenews.domain.di.domainModule
-import ir.composenews.localdatasource.di.localDatasourceIosModule
-import ir.composenews.localdatasource.di.localDatasourceModule
 import ir.composenews.marketdetail.MarketDetailViewModel
 import ir.composenews.marketdetail.di.marketDetailModule
 import ir.composenews.marketlist.FavoriteListViewModel
 import ir.composenews.marketlist.MarketListViewModel
 import ir.composenews.marketlist.di.marketListModule
-import ir.composenews.remotedatasource.di.remoteDatasourceIosModule
-import ir.composenews.remotedatasource.di.remoteDatasourceModule
 import ir.composenews.sync.SyncScheduler
 import ir.composenews.sync.di.syncModule
 import org.koin.core.context.startKoin

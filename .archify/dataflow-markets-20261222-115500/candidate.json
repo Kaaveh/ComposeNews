@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Market list data flow",
+    "locale": "en",
+    "output": ".archify/dataflow-markets-20261222-115500/markets.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Kaaveh/ComposeNews",
+      "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc"
+    }
+  },
+  "stages": [
+    { "label": "Remote" },
+    { "label": "Fetch" },
+    { "label": "Store" },
+    { "label": "Present" }
+  ],
+  "nodes": [
+    {
+      "id": "gecko",
+      "type": "external",
+      "label": "CoinGecko",
+      "sublabel": "Top 250 markets",
+      "stage": 0,
+      "sources": [{ "path": "data/market-remote/src/commonMain/kotlin/ir/composenews/remotedatasource/util/HttpRoutes.kt", "line": 3, "end_line": 6 }]
+    },
+    {
+      "id": "ktor",
+      "type": "backend",
+      "label": "MarketsApi",
+      "sublabel": "Ktor GET /coins/markets",
+      "stage": 1,
+      "sources": [{ "path": "data/market-remote/src/commonMain/kotlin/ir/composenews/remotedatasource/api/MarketsApiImpl.kt", "line": 28, "end_line": 45 }]
+    },
+    {
+      "id": "repo",
+      "type": "backend",
+      "label": "Repository",
+      "sublabel": "Maps and guards writes",
+      "stage": 1,
+      "sources": [{ "path": "data/market-repository/src/commonMain/kotlin/ir/composenews/data/repository/MarketRepositoryImpl.kt", "line": 83, "end_line": 93 }]
+    },
+    {
+      "id": "room",
+      "type": "database",
+      "label": "Room",
+      "sublabel": "composenews.db",
+      "stage": 2,
+      "sources": [{ "path": "data/market-repository/src/commonMain/kotlin/ir/composenews/data/repository/MarketRepositoryImpl.kt", "line": 50, "end_line": 52 }]
+    },
+    {
+      "id": "vm",
+      "type": "backend",
+      "label": "MarketList VM",
+      "sublabel": "Filter, sort, errors",
+      "stage": 3,
+      "sources": [{ "path": "feature/marketlist/presentation/src/commonMain/kotlin/ir/composenews/marketlist/MarketListViewModel.kt", "line": 66, "end_line": 73 }]
+    },
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "List screens",
+      "sublabel": "Compose and SwiftUI",
+      "stage": 3,
+      "sources": [
+        { "path": "feature/marketlist/ui/src/main/java/ir/composenews/marketlist/MarketListScreen.kt", "line": 86, "end_line": 91 },
+        { "path": "iosApp/iosApp/RootView.swift", "line": 55, "end_line": 60 }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "from": "ui",
+      "to": "vm",
+      "label": "OnGetMarketList",
+      "variant": "emphasis",
+      "citations": [{ "path": "feature/marketlist/ui/src/main/java/ir/composenews/marketlist/MarketListScreen.kt", "line": 86, "end_line": 88 }]
+    },
+    {
+      "from": "vm",
+      "to": "room",
+      "label": "Observe stored list",
+      "variant": "emphasis",
+      "citations": [{ "path": "feature/marketlist/presentation/src/commonMain/kotlin/ir/composenews/marketlist/MarketListViewModel.kt", "line": 68, "end_line": 77 }]
+    },
+    {
+      "from": "room",
+      "to": "vm",
+      "label": "Market rows",
+      "variant": "emphasis",
+      "citations": [{ "path": "data/market-repository/src/commonMain/kotlin/ir/composenews/data/repository/MarketRepositoryImpl.kt", "line": 50, "end_line": 52 }]
+    },
+    {
+      "from": "vm",
+      "to": "repo",
+      "label": "Sync request",
+      "variant": "emphasis",
+      "citations": [{ "path": "feature/marketlist/presentation/src/commonMain/kotlin/ir/composenews/marketlist/MarketListViewModel.kt", "line": 80, "end_line": 90 }]
+    },
+    {
+      "from": "repo",
+      "to": "ktor",
+      "label": "getMarkets",
+      "variant": "emphasis",
+      "citations": [{ "path": "data/market-repository/src/commonMain/kotlin/ir/composenews/data/repository/MarketRepositoryImpl.kt", "line": 83, "end_line": 84 }]
+    },
+    {
+      "from": "ktor",
+      "to": "gecko",
+      "label": "HTTPS",
+      "variant": "emphasis",
+      "citations": [{ "path": "data/market-remote/src/commonMain/kotlin/ir/composenews/remotedatasource/api/MarketsApiImpl.kt", "line": 35, "end_line": 42 }]
+    },
+    {
+      "from": "gecko",
+      "to": "ktor",
+      "label": "Market JSON",
+      "citations": [{ "path": "data/market-remote/src/commonMain/kotlin/ir/composenews/remotedatasource/api/MarketsApiImpl.kt", "line": 34, "end_line": 45 }]
+    },
+    {
+      "from": "repo",
+      "to": "room",
+      "label": "Write if non-empty",
+      "detail": "An empty success is ignored so the stored list is not blanked.",
+      "citations": [{ "path": "data/market-repository/src/commonMain/kotlin/ir/composenews/data/repository/MarketRepositoryImpl.kt", "line": 85, "end_line": 88 }]
+    },
+    {
+      "from": "vm",
+      "to": "ui",
+      "label": "Loaded or error",
+      "detail": "A failed sync keeps stored markets. An empty list becomes LoadableData.Error.",
+      "citations": [{ "path": "feature/marketlist/presentation/src/commonMain/kotlin/ir/composenews/marketlist/MarketListViewModel.kt", "line": 101, "end_line": 107 }]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Chart bypass",
+      "items": [
+        "fetchChart and fetchDetail go from the repository to Ktor only. Room is not on that path."
+      ]
+    }
+  ]
+}

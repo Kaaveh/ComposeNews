@@ -11,7 +11,7 @@
         android:required="false" />
 
     <application
-        android:name=".ComposeNewsTvApplication"
+        android:name="ir.composenews.apptv.ComposeNewsTvApplication"
         android:allowBackup="true"
         android:banner="@drawable/tv_banner"
         android:isGame="false"
@@ -20,7 +20,7 @@
         android:theme="@style/Theme.ComposeNewsTv">
 
         <activity
-            android:name=".ui.MainActivity"
+            android:name="ir.composenews.apptv.ui.MainActivity"
             android:exported="true"
             android:theme="@style/Theme.ComposeNewsTv">
             <intent-filter>

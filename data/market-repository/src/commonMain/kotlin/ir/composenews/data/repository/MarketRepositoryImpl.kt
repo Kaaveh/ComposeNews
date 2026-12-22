@@ -11,13 +11,13 @@ import ir.composenews.data.mapper.toMarket
 import ir.composenews.data.mapper.toMarketChart
 import ir.composenews.data.mapper.toMarketDetail
 import ir.composenews.data.mapper.toMarketEntity
-import ir.composenews.localdatasource.database.FALSE
-import ir.composenews.localdatasource.database.TRUE
+import ir.composenews.data.local.database.FALSE
+import ir.composenews.data.local.database.TRUE
 import ir.composenews.domain.model.Market
 import ir.composenews.domain.model.MarketChart
 import ir.composenews.domain.model.MarketDetail
 import ir.composenews.domain.repository.MarketRepository
-import ir.composenews.localdatasource.database.MarketDao
+import ir.composenews.data.local.database.MarketDao
 import ir.composenews.network.ApiResponse
 import ir.composenews.network.Errors
 import ir.composenews.network.Resource
@@ -27,7 +27,7 @@ import ir.composenews.network.suspendOnException
 import ir.composenews.network.suspendOnSuccess
 import ir.composenews.network.toErrors
 import co.touchlab.kermit.Logger
-import ir.composenews.remotedatasource.api.MarketsApi
+import ir.composenews.data.remote.api.MarketsApi
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow

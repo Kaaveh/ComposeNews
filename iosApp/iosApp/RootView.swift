@@ -8,7 +8,7 @@ struct RootView: View {
 
     @State private var destination = Destination.markets
     // Here rather than in the tab: the sidebar badge needs the count before Favorites is ever opened.
-    @State private var favorites: FavoriteListModel?
+    @State private var favorites: FavoriteListScreenModel?
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
@@ -29,7 +29,7 @@ struct RootView: View {
         }
         .task {
             guard favorites == nil else { return }
-            let model = FavoriteListModel()
+            let model = FavoriteListScreenModel()
             model.send(FavoriteListContractEvent.OnGetFavoriteList.shared)
             favorites = model
         }
@@ -39,7 +39,7 @@ struct RootView: View {
 private struct MarketsTab: View {
     let openFavorites: () -> Void
     // Created in `.task`, not here: SwiftUI evaluates a `@State` initial value on every rebuild of the struct.
-    @State private var model: MarketListModel?
+    @State private var model: MarketListScreenModel?
 
     var body: some View {
         let state = model?.state
@@ -55,7 +55,7 @@ private struct MarketsTab: View {
         }
         .task {
             guard model == nil else { return }
-            let model = MarketListModel()
+            let model = MarketListScreenModel()
             model.send(MarketListContractEvent.OnGetMarketList.shared)
             self.model = model
         }
@@ -63,7 +63,7 @@ private struct MarketsTab: View {
 }
 
 private struct FavoritesTab: View {
-    let model: FavoriteListModel?
+    let model: FavoriteListScreenModel?
     let browseMarkets: () -> Void
 
     var body: some View {

@@ -5,7 +5,7 @@ import SwiftUI
 /// The Markets list: sort, top mover, filter and the synced top 250. `wide` means the detail sits beside the
 /// list, which then leaves out the top mover, as Android's pane does.
 struct MarketListView: View {
-    let model: MarketListModel
+    let model: MarketListScreenModel
     @Binding var selectedID: String?
     let wide: Bool
     let openFavorites: () -> Void

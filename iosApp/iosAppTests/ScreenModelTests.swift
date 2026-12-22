@@ -9,13 +9,13 @@ struct ScreenModelTests {
     @Test func startsFromTheViewModelState() {
         let viewModel = favoriteListViewModel()
 
-        let model = FavoriteListModel(viewModel: viewModel)
+        let model = FavoriteListScreenModel(viewModel: viewModel)
 
         #expect(model.state == viewModel.state.value)
     }
 
     @Test func sentEventsReachTheViewModelAndStateFollows() async throws {
-        let model = FavoriteListModel()
+        let model = FavoriteListScreenModel()
 
         model.send(FavoriteListContractEvent.OnSortSelect(sort: .price))
 
@@ -31,7 +31,7 @@ struct ScreenModelTests {
         let viewModel = favoriteListViewModel()
         let closeable = CloseableSpy()
         viewModel.addCloseable(closeable: closeable)
-        var model: FavoriteListModel? = FavoriteListModel(viewModel: viewModel)
+        var model: FavoriteListScreenModel? = FavoriteListScreenModel(viewModel: viewModel)
         #expect(model != nil && !closeable.closed)
 
         model = nil

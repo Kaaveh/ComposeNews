@@ -69,6 +69,9 @@ dependencies {
         implementation(data.marketRepository)
         implementation(feature.marketlist.presentation)
         implementation(feature.marketdetail.presentation)
+        implementation(feature.marketlist.ui)
+        implementation(feature.marketdetail.ui)
+        implementation(core.ui)
         androidTestImplementation(core.testing)
     }
     libs.apply {

@@ -2,8 +2,8 @@
 package ir.composenews.data.mapper
 
 import ir.composenews.domain.model.MarketDetail
-import ir.composenews.remotedatasource.dto.MarketDetailResponse
-import ir.composenews.remotedatasource.dto.MarketDetailResponse.MarketData
+import ir.composenews.data.remote.dto.MarketDetailResponse
+import ir.composenews.data.remote.dto.MarketDetailResponse.MarketData
 
 fun MarketDetailResponse.toMarketDetail(): MarketDetail = MarketDetail(
     id = id ?: "",

@@ -39,9 +39,9 @@ final class ScreenModel<State, Event> {
     }
 }
 
-typealias MarketListModel = ScreenModel<MarketListContractState, MarketListContractEvent>
-typealias FavoriteListModel = ScreenModel<FavoriteListContractState, FavoriteListContractEvent>
-typealias MarketDetailModel = ScreenModel<MarketDetailContractState, MarketDetailContractEvent>
+typealias MarketListScreenModel = ScreenModel<MarketListContractState, MarketListContractEvent>
+typealias FavoriteListScreenModel = ScreenModel<FavoriteListContractState, FavoriteListContractEvent>
+typealias MarketDetailScreenModel = ScreenModel<MarketDetailContractState, MarketDetailContractEvent>
 
 extension ScreenModel where State == MarketListContractState, Event == MarketListContractEvent {
     convenience init(viewModel: MarketListViewModel = marketListViewModel()) {

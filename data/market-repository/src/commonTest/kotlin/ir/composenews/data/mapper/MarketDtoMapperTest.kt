@@ -4,9 +4,9 @@ package ir.composenews.data.mapper
 
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
-import ir.composenews.localdatasource.database.MarketEntity
+import ir.composenews.data.local.database.MarketEntity
 import ir.composenews.domain.model.Market
-import ir.composenews.remotedatasource.dto.MarketResponse
+import ir.composenews.data.remote.dto.MarketResponse
 
 class MarketDtoMapperTest : StringSpec({
 

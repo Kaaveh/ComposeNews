@@ -4,7 +4,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "ir.composenews.ktor"
+        namespace = "ir.composenews.network"
     }
 
     sourceSets {

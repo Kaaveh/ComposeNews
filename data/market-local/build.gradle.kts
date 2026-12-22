@@ -4,7 +4,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "ir.composenews.localdatasource"
+        namespace = "ir.composenews.data.local"
     }
 
     sourceSets {

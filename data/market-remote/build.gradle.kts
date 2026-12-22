@@ -5,7 +5,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "ir.composenews.remotedatasource"
+        namespace = "ir.composenews.data.remote"
     }
 
     sourceSets {

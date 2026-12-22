@@ -4,10 +4,10 @@ package ir.composenews.data.mapper
 
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
-import ir.composenews.localdatasource.database.MarketEntity
+import ir.composenews.data.local.database.MarketEntity
 import ir.composenews.domain.model.Market
-import ir.composenews.localdatasource.database.FALSE
-import ir.composenews.localdatasource.database.TRUE
+import ir.composenews.data.local.database.FALSE
+import ir.composenews.data.local.database.TRUE
 
 class MarketEntityMapperTest : StringSpec({
     "Given market with a sparkline, When converting to local market and back, Then it is the same market" {

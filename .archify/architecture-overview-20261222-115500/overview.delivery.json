@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0c92a117-e4d4-49f5-ba02-b61a014e667e",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Projects\\ComposeNews\\.archify\\architecture-overview-20261222-115500\\candidate.json",
+  "output": "D:\\Projects\\ComposeNews\\.archify\\architecture-overview-20261222-115500\\overview.html",
+  "specification": {
+    "sha256": "7ffee3d54817316493e0c80007f18b71b50c6ef1545f2f44413625c5b942cffd",
+    "bytes": 11725
+  },
+  "artifact": {
+    "sha256": "1af9411e4c3fdef991553b606b871e77369cf9abdf541e14876e4b3640bf14ba",
+    "bytes": 1254081
+  }
+}

@@ -2,10 +2,10 @@
 
 package ir.composenews.data.mapper
 
-import ir.composenews.localdatasource.database.MarketEntity
+import ir.composenews.data.local.database.MarketEntity
 import ir.composenews.domain.model.Market
-import ir.composenews.localdatasource.database.FALSE
-import ir.composenews.remotedatasource.dto.MarketResponse
+import ir.composenews.data.local.database.FALSE
+import ir.composenews.data.remote.dto.MarketResponse
 
 fun MarketResponse.toMarketEntity(): MarketEntity = MarketEntity(
     id = id,

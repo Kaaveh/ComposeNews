@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "ir.composenews.app_watch.ui"
+    namespace = "ir.composenews.appwatch.ui"
 
     defaultConfig {
         minSdk = libs.versions.projectMinSdkVersionWear.get().toInt()

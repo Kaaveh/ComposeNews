@@ -13,6 +13,8 @@ import ir.composenews.domain.use_case.ToggleFavoriteMarketListUseCase
 import ir.composenews.network.Errors
 import ir.composenews.network.Resource
 import ir.composenews.uimarket.mapper.toMarket
+import ir.composenews.uimarket.mapper.toMarketChartModel
+import ir.composenews.uimarket.mapper.toMarketDetailModel
 import ir.composenews.uimarket.model.MarketModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -44,10 +46,8 @@ class MarketDetailViewModel(
     override val state: StateFlow<MarketDetailContract.State> = mutableState.asStateFlow()
 
     override fun event(event: MarketDetailContract.Event) = when (event) {
-        is MarketDetailContract.Event.SetMarket -> setMarket(market = event.market)
+        is MarketDetailContract.Event.OnSetMarket -> setMarket(market = event.market)
         is MarketDetailContract.Event.OnFavoriteClick -> onFavoriteClick(market = event.market)
-        is MarketDetailContract.Event.GetMarketChart -> getMarketChart(id = event.marketId)
-        is MarketDetailContract.Event.GetMarketDetail -> getMarketDetail(id = event.marketId)
         is MarketDetailContract.Event.OnChartRangeSelect -> onChartRangeSelect(range = event.range)
     }
 
@@ -63,7 +63,7 @@ class MarketDetailViewModel(
                 is Resource.Success -> {
                     result.data.let { detail ->
                         mutableState.update {
-                            it.copy(marketDetail = LoadableData.Loaded(data = detail))
+                            it.copy(marketDetail = LoadableData.Loaded(data = detail.toMarketDetailModel()))
                         }
                     }
                 }
@@ -108,6 +108,20 @@ class MarketDetailViewModel(
             )
         }
         observeFavoriteState(market.id)
+        loadMarketData(market.id)
+    }
+
+    /** Loads the chart and market data unless this market already has them loaded or loading. */
+    private fun loadMarketData(id: String) {
+        val state = mutableState.value
+        val chartNeedsLoad = state.marketChart is LoadableData.Initial || state.marketChart is LoadableData.Error
+        val detailNeedsLoad = state.marketDetail is LoadableData.Initial || state.marketDetail is LoadableData.Error
+        if (chartMarketId != id || chartNeedsLoad) {
+            getMarketChart(id)
+        }
+        if (detailMarketId != id || detailNeedsLoad) {
+            getMarketDetail(id)
+        }
     }
 
     private fun observeFavoriteState(id: String) {
@@ -150,7 +164,7 @@ class MarketDetailViewModel(
                 is Resource.Success -> {
                     result.data.let { chart ->
                         mutableState.update {
-                            it.copy(marketChart = LoadableData.Loaded(data = chart))
+                            it.copy(marketChart = LoadableData.Loaded(data = chart.toMarketChartModel()))
                         }
                     }
                 }

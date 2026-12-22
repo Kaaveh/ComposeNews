@@ -7,7 +7,7 @@ import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.shouldBe
 import ir.composenews.domain.model.MarketChart
-import ir.composenews.remotedatasource.dto.MarketChartResponse
+import ir.composenews.data.remote.dto.MarketChartResponse
 
 class MarketChartDtoMapperKtTest : StringSpec({
     "Given valid market chart response, When converting to chart, Then returns correct chart" {
