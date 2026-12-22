@@ -1,0 +1,4 @@
+[mcp_servers.chrome-devtools]
+command = "npx"
+args = ["-y", "chrome-devtools-mcp@latest", "--autoConnect"]
+startup_timeout_sec = 120 # the first npx run downloads the server

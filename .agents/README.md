@@ -17,6 +17,8 @@ One setup shared by every harness. `AGENTS.md` (`CLAUDE.md` links to it) is the 
 | Antigravity | `AGENTS.md` | `.agents/skills` | `trigger: always_on` via `.agents/rules` and `.agents/plugins/*/rules` | `memory` rule | `.agents/plugins/*/mcp_config.json` |
 | OpenCode | `AGENTS.md` | `.agents/skills` (native) | `opencode.json` `instructions` | `instructions` lists both `MEMORY.md` | `opencode.json` `mcp` |
 | DSH | `AGENTS.md` | `.agents/skills` | not loaded: `AGENTS.md` tells it to read every file in `.claude/rules/` | via the `memory` rule | profile only, see below |
+| Cursor (editor) | `AGENTS.md` | `.agents/skills` | not loaded: same as DSH | via the `memory` rule | `.cursor/mcp.json` |
+| Codex | `AGENTS.md` | `.agents/skills` | not loaded: same as DSH | via the `memory` rule | `.codex/config.toml`, only after you trust the project |
 
 ## Chrome DevTools
 
