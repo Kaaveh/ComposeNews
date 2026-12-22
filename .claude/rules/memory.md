@@ -4,7 +4,7 @@ trigger: always_on
 
 # Project memory
 
-ComposeNews keeps one memory store for every harness (Claude Code, Antigravity, OpenCode, DSH):
+ComposeNews keeps one memory store for every harness (Claude Code, Antigravity, OpenCode, DSH, Cursor, Codex):
 
 - **Team memory (committed):** `.agents/memory/MEMORY.md` (index) and `.agents/memory/<topic>.md`.
 - **Personal or machine-only memory (git-ignored):** `.agents/memory/local/MEMORY.md` and `.agents/memory/local/<topic>.md`. One developer's devices, accounts and local setup go here, never in team memory or rules.
