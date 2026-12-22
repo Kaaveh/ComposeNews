@@ -27,6 +27,7 @@ plugins {
     alias(libs.plugins.room) apply false
     alias(libs.plugins.skie) apply false
     alias(libs.plugins.kotest) apply false
+    alias(libs.plugins.roborazzi) apply false
 }
 
 subprojects {
