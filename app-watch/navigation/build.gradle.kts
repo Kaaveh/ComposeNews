@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "ir.composenews.app_watch.navigation"
+    namespace = "ir.composenews.appwatch.navigation"
 
     defaultConfig {
         minSdk = libs.versions.projectMinSdkVersionWear.get().toInt()

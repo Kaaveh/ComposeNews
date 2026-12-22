@@ -4,8 +4,8 @@ package ir.composenews.marketdetail
 
 import ir.composenews.base.LoadableData
 import ir.composenews.base.UnidirectionalViewModel
-import ir.composenews.domain.model.MarketChart
-import ir.composenews.domain.model.MarketDetail
+import ir.composenews.uimarket.model.MarketChartModel
+import ir.composenews.uimarket.model.MarketDetailModel
 import ir.composenews.uimarket.model.MarketModel
 
 private const val PERCENT = 100
@@ -15,8 +15,8 @@ interface MarketDetailContract :
 
     data class State(
         val market: LoadableData<MarketModel> = LoadableData.Initial,
-        val marketChart: LoadableData<MarketChart> = LoadableData.Initial,
-        val marketDetail: LoadableData<MarketDetail> = LoadableData.Initial,
+        val marketChart: LoadableData<MarketChartModel> = LoadableData.Initial,
+        val marketDetail: LoadableData<MarketDetailModel> = LoadableData.Initial,
         val chartRange: ChartRange = ChartRange.Day,
     ) {
         /** Percent change from the first to the last price of the loaded chart; null until it has two points. */
@@ -38,9 +38,8 @@ interface MarketDetailContract :
     }
 
     sealed class Event {
-        data class SetMarket(val market: MarketModel) : Event()
-        data class GetMarketChart(val marketId: String) : Event()
-        data class GetMarketDetail(val marketId: String) : Event()
+        /** Selects the market. The ViewModel then loads its chart and market data. */
+        data class OnSetMarket(val market: MarketModel) : Event()
         data class OnFavoriteClick(val market: MarketModel) : Event()
         data class OnChartRangeSelect(val range: ChartRange) : Event()
     }

@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "ir.composenews.tv"
+    namespace = "ir.composenews.apptv"
 
     defaultConfig {
         applicationId = "${libs.versions.projectApplicationId.get()}.tv"

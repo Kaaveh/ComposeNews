@@ -7,8 +7,8 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import ir.composenews.base.LoadableData
 import ir.composenews.base.isLoading
-import ir.composenews.domain.model.MarketChart
-import ir.composenews.domain.model.MarketDetail
+import ir.composenews.uimarket.model.MarketChartModel
+import ir.composenews.uimarket.model.MarketDetailModel
 import ir.composenews.uimarket.model.MarketModel
 import kotlinx.collections.immutable.persistentListOf
 
@@ -54,9 +54,9 @@ class MarketDetailStateTest : StringSpec({
         )
         val state = MarketDetailContract.State(
             market = LoadableData.Loaded(marketModel),
-            marketChart = LoadableData.Loaded(MarketChart(prices = persistentListOf())),
+            marketChart = LoadableData.Loaded(MarketChartModel(prices = persistentListOf())),
             marketDetail = LoadableData.Loaded(
-                MarketDetail(id = "1", name = "Bitcoin", marketCapRank = 1, marketData = null),
+                MarketDetailModel(id = "1", name = "Bitcoin", marketCapRank = 1, marketData = null),
             ),
         )
 
@@ -67,7 +67,7 @@ class MarketDetailStateTest : StringSpec({
 
     "Given a chart, Then rangeChange is the percent change from its first to its last price" {
         fun stateWith(vararg prices: Double) = MarketDetailContract.State(
-            marketChart = LoadableData.Loaded(MarketChart(persistentListOf(*prices.mapIndexed { i, p -> i.toLong() to p }.toTypedArray()))),
+            marketChart = LoadableData.Loaded(MarketChartModel(persistentListOf(*prices.mapIndexed { i, p -> i.toLong() to p }.toTypedArray()))),
         )
 
         MarketDetailContract.State().chartRange shouldBe MarketDetailContract.ChartRange.Day

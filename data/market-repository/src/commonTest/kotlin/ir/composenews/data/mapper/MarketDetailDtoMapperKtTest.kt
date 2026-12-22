@@ -5,7 +5,7 @@ package ir.composenews.data.mapper
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 import ir.composenews.domain.model.MarketDetail
-import ir.composenews.remotedatasource.dto.MarketDetailResponse
+import ir.composenews.data.remote.dto.MarketDetailResponse
 
 class MarketDetailDtoMapperKtTest : StringSpec({
     "Given valid market detail response, When converting to market detail, Then returns correct market detail" {

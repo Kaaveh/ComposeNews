@@ -60,7 +60,7 @@ override suspend fun getMarketChart(id: String, currency: String, days: Int): Ap
 
 1. Change `MarketEntity` (new columns nullable or with a default) and the DAO queries that list columns (`updateMarketData`).
 2. Bump `version` in `@Database` and add `AutoMigration(from = n, to = n + 1)`, or a manual `Migration` when Room can't infer it.
-3. Build once so KSP writes `schemas/ir.composenews.localdatasource.database.MarketDatabase/<n>.json`; commit it.
+3. Build once so KSP writes `schemas/ir.composenews.data.local.database.MarketDatabase/<n>.json`; commit it.
 4. Extend `MarketDatabaseMigrationTest` (Robolectric) and the shared `MarketDaoChecks` (see **composenews-unit-testing**).
 5. `LegacyImportCallback` copies only the original seven columns; leave it alone unless the legacy schema matters.
 

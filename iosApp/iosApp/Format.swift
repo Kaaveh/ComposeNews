@@ -41,10 +41,7 @@ func formatRetry(_ retryInSeconds: Int32) -> String {
     return String(localized: "Try again in \(left)")
 }
 
+/// The same text Android shows, from the shared `errorViewMapper`.
 func errorMessage(_ error: KtorErrors) -> String {
-    switch onEnum(of: error) {
-    case .rateLimited(let limit): String(localized: "Too many requests. Try again in \(limit.retryAfterSeconds) seconds.")
-    case .apiError(let api): String(localized: "The server answered \(api.code).")
-    case .exceptionError: String(localized: "Check your connection and try again.")
-    }
+    ErrorMapperKt.errorViewMapper(errors: error)
 }

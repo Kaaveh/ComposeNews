@@ -1,12 +1,12 @@
 package ir.composenews.data.repository
 
-import ir.composenews.localdatasource.database.MarketDao
-import ir.composenews.localdatasource.database.MarketEntity
+import ir.composenews.data.local.database.MarketDao
+import ir.composenews.data.local.database.MarketEntity
+import ir.composenews.data.remote.api.MarketsApi
+import ir.composenews.data.remote.dto.MarketChartResponse
+import ir.composenews.data.remote.dto.MarketDetailResponse
+import ir.composenews.data.remote.dto.MarketResponse
 import ir.composenews.network.ApiResponse
-import ir.composenews.remotedatasource.api.MarketsApi
-import ir.composenews.remotedatasource.dto.MarketChartResponse
-import ir.composenews.remotedatasource.dto.MarketDetailResponse
-import ir.composenews.remotedatasource.dto.MarketResponse
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 

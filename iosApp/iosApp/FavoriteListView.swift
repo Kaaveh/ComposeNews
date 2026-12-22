@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The saved markets, sorted by name, price or 24h change; a swipe to the left (or Edit) removes one.
 struct FavoriteListView: View {
-    let model: FavoriteListModel
+    let model: FavoriteListScreenModel
     @Binding var selectedID: String?
     let browseMarkets: () -> Void
     // Owned here so removing the last favorite can leave edit mode: its Done button goes with the list.

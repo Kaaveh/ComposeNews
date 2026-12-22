@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "ir.composenews.app_tv.ui"
+    namespace = "ir.composenews.apptv.ui"
 }
 
 dependencies {
