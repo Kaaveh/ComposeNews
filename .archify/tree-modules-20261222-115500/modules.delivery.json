@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "29fb24c6-e2a1-4fa2-a6be-c6cac9b11d0c",
+  "status": "current",
+  "command": "deliver",
+  "type": "tree",
+  "input": "D:\\Projects\\ComposeNews\\.archify\\tree-modules-20261222-115500\\candidate.json",
+  "output": "D:\\Projects\\ComposeNews\\.archify\\tree-modules-20261222-115500\\modules.html",
+  "specification": {
+    "sha256": "3cebc10192b50bdb48488412370959abeee56fee4ef888497ce64ee7915886b4",
+    "bytes": 4335
+  },
+  "artifact": {
+    "sha256": "1c48a83165adb3deb0a4445320738fe004a6e81c51dcab8c5a24fb68f84b84fc",
+    "bytes": 1223104
+  }
+}

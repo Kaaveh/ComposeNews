@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "ComposeNews modules",
+    "locale": "en",
+    "output": ".archify/tree-modules-20261222-115500/modules.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Kaaveh/ComposeNews",
+      "revision": "e8c4a712568e1e55394f3b3882cb981ce40e99bc"
+    }
+  },
+  "layout": { "direction": "down" },
+  "nodes": [
+    {
+      "id": "root",
+      "label": "ComposeNews",
+      "sublabel": "Apps depend inward",
+      "sources": [{ "path": "settings.gradle.kts", "line": 35, "end_line": 63 }]
+    },
+    {
+      "id": "android",
+      "label": "Android apps",
+      "parent": "root",
+      "sublabel": "app, Wear OS, TV",
+      "sources": [{ "path": "settings.gradle.kts", "line": 55, "end_line": 62 }]
+    },
+    {
+      "id": "iosapps",
+      "label": "iOS",
+      "parent": "root",
+      "sublabel": "iosApp and shared",
+      "sources": [
+        { "path": "iosApp/iosApp/ComposeNewsApp.swift", "line": 3, "end_line": 12 },
+        { "path": "shared/build.gradle.kts", "line": 8, "end_line": 16 }
+      ]
+    },
+    {
+      "id": "features",
+      "label": "Features",
+      "parent": "root",
+      "sublabel": "List and detail modules",
+      "sources": [{ "path": "settings.gradle.kts", "line": 50, "end_line": 53 }]
+    },
+    {
+      "id": "domain",
+      "label": "domain:market",
+      "parent": "root",
+      "sublabel": "Models and use cases",
+      "sources": [{ "path": "settings.gradle.kts", "line": 46, "end_line": 46 }]
+    },
+    {
+      "id": "data",
+      "label": "Data",
+      "parent": "root",
+      "sublabel": "Ktor, Room, repository",
+      "sources": [{ "path": "settings.gradle.kts", "line": 47, "end_line": 49 }]
+    },
+    {
+      "id": "core",
+      "label": "Core",
+      "parent": "root",
+      "sublabel": "Base, network, sync",
+      "sources": [{ "path": "settings.gradle.kts", "line": 39, "end_line": 45 }]
+    },
+    {
+      "id": "library",
+      "label": "Library",
+      "parent": "root",
+      "sublabel": "Design and navigation",
+      "sources": [{ "path": "settings.gradle.kts", "line": 36, "end_line": 37 }]
+    },
+    {
+      "id": "checks",
+      "label": "konsist",
+      "parent": "root",
+      "sublabel": "commonMain import checks",
+      "sources": [{ "path": "konsist/src/test/java/ir/composenews/konsist/KonsistKmpTest.kt", "line": 26, "end_line": 32 }]
+    },
+    {
+      "id": "app",
+      "label": "app",
+      "parent": "android",
+      "sublabel": "Phone, tablet, desktop",
+      "sources": [{ "path": "settings.gradle.kts", "line": 55, "end_line": 55 }]
+    },
+    {
+      "id": "watch",
+      "label": "app-watch",
+      "parent": "android",
+      "sublabel": "Wear OS app and UI",
+      "sources": [{ "path": "settings.gradle.kts", "line": 56, "end_line": 59 }]
+    },
+    {
+      "id": "tv",
+      "label": "app-tv",
+      "parent": "android",
+      "sublabel": "TV app and UI",
+      "sources": [{ "path": "settings.gradle.kts", "line": 60, "end_line": 62 }]
+    },
+    {
+      "id": "iosapp",
+      "label": "iosApp",
+      "parent": "iosapps",
+      "sublabel": "SwiftUI screens",
+      "sources": [{ "path": "iosApp/iosApp/RootView.swift", "line": 5, "end_line": 16 }]
+    },
+    {
+      "id": "shared",
+      "label": "shared",
+      "parent": "iosapps",
+      "sublabel": "Shared framework, SKIE",
+      "sources": [{ "path": "shared/build.gradle.kts", "line": 10, "end_line": 19 }]
+    },
+    {
+      "id": "listp",
+      "label": "marketlist",
+      "parent": "features",
+      "sublabel": "Shared VM, Compose UI",
+      "sources": [{ "path": "settings.gradle.kts", "line": 50, "end_line": 51 }]
+    },
+    {
+      "id": "detailp",
+      "label": "marketdetail",
+      "parent": "features",
+      "sublabel": "Shared VM, Compose UI",
+      "sources": [{ "path": "settings.gradle.kts", "line": 52, "end_line": 53 }]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Where UI lives",
+      "items": [
+        "Android UI is Jetpack Compose in Android-only modules. iOS UI is SwiftUI in iosApp.",
+        "Shared ViewModels live in feature presentation commonMain and have no Compose."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Projects\\ComposeNews\\.archify\\explainer-architecture-20261222-115500\\candidate.archify.md",
+    "sha256": "21b4a6ec1e87901cbc8f0d9f743e129191f37a38c1c76e23660df4b0e706c0f2",
+    "bytes": 6379
+  },
+  "artifact": {
+    "path": "D:\\Projects\\ComposeNews\\.archify\\explainer-architecture-20261222-115500\\architecture.html",
+    "sha256": "e212d2dd925fff8e0902f131bf31bdc1a5c285b1c74846cfb6bd3c4f10e254eb",
+    "bytes": 1463059
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Projects\\ComposeNews\\.archify\\explainer-architecture-20261222-115500\\architecture.finalize.json",
+    "summaryReceipt": "D:\\Projects\\ComposeNews\\.archify\\explainer-architecture-20261222-115500\\architecture.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.4.0",
+    "availableVersion": "3.4.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-22T08:26:07.446Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 8298,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

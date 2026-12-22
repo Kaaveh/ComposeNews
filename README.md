@@ -8,10 +8,53 @@ Check the app apk [from here](asset/app_v1.0.0.apk)
 
 ## ⚙️ Architecture
 
-![Architecture diagram](asset/architecture.jpg)
+ComposeNews is a crypto market app for the CoinGecko top 250. Shared Kotlin Multiplatform code owns data, use cases, and MVI ViewModels. Each app paints that state with a native UI: Jetpack Compose on Android, SwiftUI on iOS. There is no Compose Multiplatform.
 
-The main architecture of the code is based on MVI + CLEAN architecture. The division criteria is a hybrid strategy based on Feature + Layer by module.
-For the details of architecture, please read [this article](https://medium.com/@kaaveh/migrate-from-mvvm-to-mvi-f938c27c214f).
+The module split is Feature + Layer. Dependencies point inward: apps → `feature:*` → `domain` / `data` → `core:*` / `library:*`. Behavior that both platforms must share lands in `commonMain` first. `konsist` fails the build if `commonMain` imports Compose or the Android SDK.
+
+![ComposeNews system overview](asset/architecture-overview.svg)
+
+Open the interactive overview: [documentation/architecture/overview.html](documentation/architecture/overview.html). A one-page walkthrough is in [documentation/architecture.html](documentation/architecture.html).
+
+### Runtime path
+
+1. Each app starts Koin and creates the shared ViewModels. The phone app and the iOS app also start `SyncScheduler`. Wear OS and TV do not schedule background sync; their list screens still refresh when the list loads.
+2. The list UI sends `OnGetMarketList`. `MarketListViewModel` observes stored markets and starts a sync.
+3. Room (`composenews.db`) is the source of truth for the market list and favorites. The repository maps DAO rows to domain `Market` values.
+4. Sync asks Ktor for the top 250 in USD, ordered by market cap. A non-empty answer writes Room. An empty answer is ignored so ranks are not cleared.
+5. Chart and detail skip Room. `fetchChart` and `fetchDetail` call CoinGecko on each request and return a one-shot `Resource`.
+
+![Market list data flow](asset/architecture-dataflow.svg)
+
+Interactive data flow: [documentation/architecture/dataflow.html](documentation/architecture/dataflow.html).
+
+### Failure and rate limits
+
+- A failed refresh keeps stored markets on screen. The error goes to `syncError`. An empty list shows the error instead.
+- HTTP 429 becomes `Errors.RateLimited`. The list starts a countdown from `Retry-After`, or 60 seconds when that header is missing.
+- Overlapping `syncMarketList()` calls share one in-flight request, because CoinGecko can reject a second call with 429.
+- Android WorkManager retries a failed `SyncWorker`. iOS syncs on launch and when the app returns to the foreground.
+
+### Modules
+
+![ComposeNews modules](asset/architecture-modules.svg)
+
+Interactive module tree: [documentation/architecture/modules.html](documentation/architecture/modules.html).
+
+| Layer | Modules | Kind |
+|---|---|---|
+| Apps | `app` (phone, tablet, desktop), `app-watch`, `app-tv`, `baselineprofile` | Android |
+| iOS | `shared` (`Shared` framework, SKIE), `iosApp/` (SwiftUI) | iOS |
+| Features | `feature:marketlist` and `feature:marketdetail`, each with `presentation` (KMP ViewModels) and `ui` (Compose) | mixed |
+| Domain | `domain:market` | KMP |
+| Data | `data:market-remote` (Ktor), `data:market-local` (Room), `data:market-repository` | KMP |
+| Core | `core:base`, `core:network:ktor`, `core:sync`, `core:uimarket`, `core:extensions`, `core:testing`, `core:ui` | KMP, except `core:ui` |
+| Library | `library:designsystem`, `library:navigation` | Android |
+| Checks | `konsist` | JVM tests |
+
+Koin wires the graph. Each app starts its own module list. iOS calls `initKoin()` from `ComposeNewsApp` and reads the shared ViewModels through SKIE.
+
+For the earlier MVI write-up, see [this article](https://medium.com/@kaaveh/migrate-from-mvvm-to-mvi-f938c27c214f).
 
 ## 🎨 Design
 
