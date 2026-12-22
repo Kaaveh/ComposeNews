@@ -13,7 +13,7 @@ It covers Claude Code, Antigravity, OpenCode and DSH (DeepSeek harness), the fou
 ````markdown
 You are setting up a harness-agnostic AI agent setup in this repository,
 tracked by Git. Every harness the team uses must read the same files:
-one real copy of each thing, and a symlink or a config line where a
+one real copy of each thing, and an import or a config line where a
 harness looks somewhere else.
 
 Work through the steps in order. Do not change any file before I approve
@@ -27,9 +27,9 @@ the plan at the end of step 1.
 - Look for the same things about this project in my home folder, such as
   `~/.claude/skills`, `~/.claude/rules` and `~/.claude/projects`. List names
   only, and copy nothing without my yes. Never open credential files.
-- Ask me: which harnesses does the team use? Does anyone work on Windows?
-  Which of the things you found are for the team, and which are personal?
-- Then show me the plan: each file you will create, move, link or delete.
+- Ask me: which harnesses does the team use? Does anyone run Claude Code on
+  Windows? Which of the things you found are for the team, and which are personal?
+- Then show me the plan: each file you will create, move or delete.
   Wait for my approval. Work on a new branch.
 
 Build adapters only for the harnesses the team uses. If one is not named in
@@ -41,34 +41,34 @@ Build this, leaving out what the team does not need:
 
 ```
 AGENTS.md                    the entry point, real file
-CLAUDE.md -> AGENTS.md       Claude Code
+CLAUDE.md                    Claude Code: imports AGENTS.md and the rules
 .mcp.json                    Claude Code: MCP servers
 opencode.json                OpenCode: rules, memory, MCP servers
 .claude/
   settings.json
-  rules/*.md                 always-on rules, real files
-  skills -> ../.agents/skills
+  skills -> ../.agents/skills  the only symlink
 .agents/
   README.md                  how each harness is wired
-  rules/*.md -> ../../.claude/rules/*.md
+  rules/*.md                 always-on rules, real files
   skills/<name>/SKILL.md     skills, real files
   memory/MEMORY.md           team memory index
   memory/local/              personal, git-ignored
-  plugins/<name>/            bundles, see step 7
+  plugins/<name>/            Antigravity: MCP servers, see step 7
 ```
 
 - `AGENTS.md` is short: what the project is, what applies to every change,
   and where the skills, rules and memory are. A line stays only if most tasks
   need it, the code does not already show it, and no skill or rule says it.
 - If there is a `CLAUDE.md`, move its content into `AGENTS.md` first, then
-  replace it with the symlink. What fails the test above moves to a skill, a
+  replace it with the imports from step 4. What fails the test above moves to a skill, a
   rule or the docs. Nothing is dropped without telling me.
 - `.agents/README.md` has one table: a row per harness, with columns for
   entry, skills, rules, memory and MCP.
 - If `.gitignore` hides any of these files, fix it. Add
   `/.agents/memory/local/` and `/.claude/settings.local.json`.
-- If the team does not use Claude Code, skip `CLAUDE.md` and `.claude/`, and
-  keep the real rule files in `.agents/rules/`.
+- If the team does not use Claude Code, skip `CLAUDE.md` and `.claude/`.
+- Add no symlink except `.claude/skills`. On Windows a symlink checks out as a
+  text file unless Developer Mode is on.
 
 ## 3. Skills
 
@@ -87,7 +87,7 @@ opencode.json                OpenCode: rules, memory, MCP servers
 - A rule loads on every task, so keep rules few and short. If it matters for
   one area only, it is a skill. If it fits one developer only, it goes to
   `.agents/memory/local/`.
-- One real file per rule in `.claude/rules/`, starting with this frontmatter.
+- One real file per rule in `.agents/rules/`, starting with this frontmatter.
   Antigravity needs it:
 
 ```
@@ -96,11 +96,12 @@ trigger: always_on
 ---
 ```
 
-- Claude Code loads `.claude/rules/` by itself.
-- Antigravity: link each rule from `.agents/rules/`.
+- Antigravity loads `.agents/rules/` by itself.
+- Claude Code: `CLAUDE.md` holds only imports, one per line: `@AGENTS.md`, then
+  `@.agents/rules/<name>.md` for each rule.
 - OpenCode: list each rule in `instructions` in `opencode.json`.
 - DSH loads no rules. Add this line to `AGENTS.md`: "A harness that doesn't
-  auto-load `.claude/rules/` (DSH) must read every file there first."
+  auto-load `.agents/rules/` (DSH) must read every file there first."
 
 ## 5. Memory
 
@@ -135,14 +136,12 @@ trigger: always_on
 
 ## 7. Plugins
 
-- Bundle only what belongs together: a rule with its skills, or a rule with
-  its MCP server. Put it in `.agents/plugins/<name>/` with a `plugin.json`
-  (`name`, `description`).
-- The real rule stays in `.claude/rules/`. Link it as the plugin's
-  `rules/AGENTS.md`, and do not link it from `.agents/rules/` as well, or
-  Antigravity loads it twice. In `opencode.json`, list it once.
-- The real skills live in the plugin's `skills/`. Link each one from
-  `.agents/skills/`, because the other harnesses do not read plugin folders.
+- Of these harnesses, only Antigravity reads `.agents/plugins/`. Use a plugin
+  only to give Antigravity an MCP server: `.agents/plugins/<name>/` with a
+  `plugin.json` (`name`, `description`) and the `mcp_config.json` from step 6.
+- If the team does not use Antigravity, or has no MCP server, skip this step.
+- Keep a plugin's rule in `.agents/rules/` and its skills in
+  `.agents/skills/`, where the other harnesses can reach them too.
 
 ## 8. Limits
 
@@ -150,8 +149,9 @@ Write these in `.agents/README.md`, as far as they apply:
 
 - Hooks do not travel between harnesses. If a check must always run, put it in
   the build or CI. List any existing hook that should move there.
-- On Windows, symlinks need Developer Mode and `git config core.symlinks true`
-  before cloning. Without that they check out as text files.
+- On Windows, Claude Code finds no skills unless `.claude/skills` is a real
+  symlink: turn on Developer Mode and clone with
+  `git clone -c core.symlinks=true`. The other harnesses need nothing.
 - DSH follows the rules only because `AGENTS.md` asks it to.
 
 ## 9. Verify
@@ -160,6 +160,10 @@ Run these and show me the output:
 
 - `find . -path ./.git -prune -o -type l ! -exec test -e {} \; -print`
   prints nothing (no broken symlinks).
+- `git ls-files -s | grep ^120000` lists only `.claude/skills`, once the files
+  are staged.
+- Every path imported in `CLAUDE.md` and listed in `opencode.json` exists,
+  except the git-ignored `local/MEMORY.md`.
 - Every JSON file you wrote parses.
 - `git status --short` shows only files from the plan, and nothing from
   `.agents/memory/local/`.
@@ -180,7 +184,7 @@ still have to do by hand.
 ## Do not
 
 - commit secrets, tokens or personal notes
-- keep a second copy of a rule or a skill; link to the first one
+- keep a second copy of a rule or a skill; point to the first one
 - bloat `AGENTS.md`
 - add skills, rules or servers nobody asked for
 - say a harness works when you have not seen it work

@@ -13,4 +13,4 @@ Crypto market app (the CoinGecko top 250) for Android (phone, tablet, desktop, W
 
 - This file overrides `.agents/skills/`. The `composenews-*` skills hold the area guides: modules and build, data layer, DI, errors, MVI, Compose, navigation, unit tests, UI tests.
 - At task start read `.agents/memory/MEMORY.md` (and `.agents/memory/local/MEMORY.md` if present).
-- A harness that doesn't auto-load `.claude/rules/` (DSH, Codex, Cursor) must read every file there first. Per-harness wiring, MCP included: `.agents/README.md`.
+- A harness that doesn't auto-load `.agents/rules/` (DSH, Codex, Cursor) must read every file there first. Per-harness wiring, MCP included: `.agents/README.md`.

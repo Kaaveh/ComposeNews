@@ -10,7 +10,7 @@ Source: Google's Android skills, installed by the Android CLI (`android skills a
 
 ## Ponytail
 
-`ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review` (symlinks into `.agents/plugins/ponytail/skills/`; the rule is `.claude/rules/ponytail.md`). Source: https://github.com/dietrichgebert/ponytail (`.agents/plugins/ponytail/plugin.json`), copied from the Footballi repo's plugin. Licence: MIT, as declared in `ponytail/SKILL.md`.
+`ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-review` (the rule is `.agents/rules/ponytail.md`). Source: https://github.com/dietrichgebert/ponytail, copied from the Footballi repo's plugin. Licence: MIT, as declared in `ponytail/SKILL.md`.
 
 ## babysit-pr
 
